@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>What leaves the browser of a chosen photo</title>
+<style>body{font:14px/1.5 ui-monospace,monospace;margin:24px}.no{color:#c00;font-weight:700}</style>
+<h1>…</h1><pre></pre>
+<script type="module">
+// Makes a photo as a phone does (held sideways, with a place, a time and a camera in it), hands it to the shell's own code
+// (site/photo.js) and reads back what would be sent. Open /engine/photo.html in dev, after `sh engine/web/build.sh`.
+import { called, clean, fit } from './photo.js'
+const out = document.querySelector('pre'), H = document.querySelector('h1'); let bad = 0
+const check = (what, ok, more = '') => { bad += !ok; const d = document.createElement('div'); d.className = ok ? '' : 'no'; d.textContent = `${ok ? 'yes' : 'NO '}  ${what}  ${more}`; out.append(d) }
+const canvas = (w, h, f) => { const c = new OffscreenCanvas(w, h), x = c.getContext('2d'); f(x); return c }
+const bytes = async (b) => new Uint8Array(await b.arrayBuffer()), text = async (b) => new TextDecoder('latin1').decode(await bytes(b))
+
+/** An EXIF block: camera, time, which way it was held, and where (Bangkok), as TIFF, big end first. */
+function exif(turn) {
+  const b = new DataView(new ArrayBuffer(400)); let end = 0; const say = (at, s) => [...s].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0)))
+  say(0, 'Exif\0\0'); const T = 6; say(T, 'MM'); b.setUint16(T + 2, 42); b.setUint32(T + 4, 8)
+  let free = T + 8 + 2 + 4 * 12 + 4 + 2 + 4 * 12 + 4
+  const put = (at, tag, type, n, v) => { b.setUint16(at, tag); b.setUint16(at + 2, type); b.setUint32(at + 4, n); if (type === 3) b.setUint16(at + 8, v); else if (type === 4) b.setUint32(at + 8, v); else if (typeof v === 'string' && n <= 4) say(at + 8, v); else { b.setUint32(at + 8, free - T); if (typeof v === 'string') say(free, v); else v.forEach((x, i) => { b.setUint32(free + i * 8, x); b.setUint32(free + i * 8 + 4, 1) }); free += typeof v === 'string' ? n + (n & 1) : n * 8 } }
+  const one = T + 8; b.setUint16(one, 4); const gps = one + 2 + 48 + 4
+  put(one + 2, 0x010f, 2, 14, 'SecretCamera\0\0'); put(one + 14, 0x0112, 3, 1, turn); put(one + 26, 0x0132, 2, 20, '2026:12:23 06:00:00\0'); put(one + 38, 0x8825, 4, 1, gps - T)
+  b.setUint16(gps, 4); put(gps + 2, 1, 2, 2, 'N\0'); put(gps + 14, 2, 5, 3, [13, 45, 22]); put(gps + 26, 3, 2, 2, 'E\0'); put(gps + 38, 4, 5, 3, [100, 30, 6])
+  end = free; return new Uint8Array(b.buffer, 0, end)
+}
+async function photo(w, h, turn) {
+  const c = canvas(w, h, (x) => { x.fillStyle = '#1144cc'; x.fillRect(0, 0, w, h); x.fillStyle = '#ee2222'; x.fillRect(0, 0, w / 2, h / 2) }) // red: top left as the sensor saw it
+  const j = await bytes(await c.convertToBlob({ type: 'image/jpeg', quality: 0.9 })), e = exif(turn), n = e.length + 2
+  return new File([j.slice(0, 2), new Uint8Array([0xff, 0xe1, n >> 8, n & 255]), e, j.slice(2)], 'IMG_0001.jpg', { type: 'image/jpeg' })
+}
+const told = (t) => ['Exif', 'SecretCamera', '2026:12:23', 'GPS'].filter((x) => t.includes(x))
+const red = async (b) => { const i = await createImageBitmap(b), x = canvas(i.width, i.height, (x) => x.drawImage(i, 0, 0)).getContext('2d'), at = (u, v) => x.getImageData(i.width * u, i.height * v, 1, 1).data; const is = (p) => p[0] > 180 && p[2] < 90; return { w: i.width, h: i.height, where: [['top left', 0.25, 0.25], ['top right', 0.75, 0.25], ['bottom left', 0.25, 0.75], ['bottom right', 0.75, 0.75]].filter(([, u, v]) => is(at(u, v))).map((x) => x[0]).join() } }
+
+const given = await photo(4000, 3000, 6), was = await text(given)
+check('the photo that is given tells its camera, time and place', told(was).length >= 3, told(was).join(', '))
+const kept = await clean(given), k = await red(kept)
+check('what is kept tells nothing', !told(await text(kept)).length, `${kept.type}, ${kept.size} bytes`)
+check('it stands the right way up', k.h > k.w && k.where === 'top right', `${k.w}x${k.h}, red ${k.where}`)
+for (const [kind, max] of [['attachment', 2048], ['post', 2048], ['story', 2048], ['bg', 2560], ['icon', 512], ['avatar', 1024]]) { const s = await fit(kept, kind), r = await red(s); check(`sent as ${kind}: nothing told, no longer than ${max}`, !told(await text(s)).length && Math.max(r.w, r.h) === max, `${called(s)}, ${r.w}x${r.h}, ${s.size} bytes`) }
+const small = await clean(await photo(300, 200, 1)); check('a small one is drawn anew as well', !told(await text(small)).length, `${small.size} bytes`)
+const glass = await clean(await canvas(200, 100, (x) => { x.fillStyle = '#0a0'; x.fillRect(0, 0, 100, 100) }).convertToBlob({ type: 'image/png' })), g = await createImageBitmap(glass), p = canvas(200, 100, (x) => x.drawImage(g, 0, 0)).getContext('2d'); check('see-through stays see-through', p.getImageData(150, 50, 1, 1).data[3] === 0 && p.getImageData(50, 50, 1, 1).data[3] === 255, called(glass))
+const moving = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), (c) => c.charCodeAt(0)), m = await clean(new File([moving], 'a.gif', { type: 'image/gif' })); check('a GIF goes as it is', (await bytes(m)).join() === moving.join() && called(m) === 'photo.gif')
+const liar = await clean(new File([given], 'a.gif', { type: 'image/gif' })); check('a photo that is only called a GIF does not', !told(await text(liar)).length, liar.type)
+let no = 0; for (const f of [new File(['no picture'], 'a.heic', { type: 'image/heic' }), new File(['GIF89a and then nothing'], 'b.gif', { type: 'image/gif' })]) await clean(f).catch(() => no++); check('what cannot be read is refused', no === 2)
+H.textContent = bad ? `${bad} wrong` : 'All as it should be'; H.className = bad ? 'no' : ''
+</script>

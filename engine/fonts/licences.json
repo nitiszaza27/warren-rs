@@ -1,0 +1,348 @@
+{
+ "Anton": {
+  "by": "Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "anton"
+  ]
+ },
+ "Arimo": {
+  "by": "Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "arimo-400",
+   "arimo-700"
+  ]
+ },
+ "Bodoni Moda": {
+  "by": "Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "bodoni"
+  ]
+ },
+ "Bungee": {
+  "by": "Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "bungee"
+  ]
+ },
+ "Charm": {
+  "by": "Copyright 2018 The Charm Project Authors (https://github.com/cadsondemak/charm)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "charm"
+  ]
+ },
+ "Chonburi": {
+  "by": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "chonburi"
+  ]
+ },
+ "Comic Relief": {
+  "by": "Copyright 2013 The Comic Relief Project Authors (https://github.com/loudifier/Comic-Relief)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "comic-400",
+   "comic-700"
+  ]
+ },
+ "Cousine": {
+  "by": "Copyright 2026 The Cousine Project Authors (https://github.com/googlefonts/cousine)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "cousine-700"
+  ]
+ },
+ "Creepster": {
+  "by": "Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names \"Creepster\"",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "creepster"
+  ]
+ },
+ "DejaVu Sans": {
+  "by": "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\nCopyright (c) 2006 by Tavmjong Bah. All Rights Reserved.\nDejaVu changes are in public domain",
+  "licence": "Bitstream-Vera",
+  "terms": "Fonts are (c) Bitstream (see below). DejaVu changes are in public domain. Glyphs imported from Arev fonts are (c) Tavmjung Bah (see below)\n\nBitstream Vera Fonts Copyright\n------------------------------\n\nCopyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is\na trademark of Bitstream, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof the fonts accompanying this license (\"Fonts\") and associated\ndocumentation files (the \"Font Software\"), to reproduce and distribute the\nFont Software, including without limitation the rights to use, copy, merge,\npublish, distribute, and/or sell copies of the Font Software, and to permit\npersons to whom the Font Software is furnished to do so, subject to the\nfollowing conditions:\n\nThe above copyright and trademark notices and this permission notice shall\nbe included in all copies of one or more of the Font Software typefaces.\n\nThe Font Software may be modified, altered, or added to, and in particular\nthe designs of glyphs or characters in the Fonts may be modified and\nadditional glyphs or characters may be added to the Fonts, only if the fonts\nare renamed to names not containing either the words \"Bitstream\" or the word\n\"Vera\".\n\nThis License becomes null and void to the extent applicable to Fonts or Font\nSoftware that has been modified and is distributed under the \"Bitstream\nVera\" names.\n\nThe Font Software may be sold as part of a larger software package but no\ncopy of one or more of the Font Software typefaces may be sold by itself.\n\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS\nOR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,\nTRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME\nFOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING\nANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF\nTHE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE\nFONT SOFTWARE.\n\nExcept as contained in this notice, the names of Gnome, the Gnome\nFoundation, and Bitstream Inc., shall not be used in advertising or\notherwise to promote the sale, use or other dealings in this Font Software\nwithout prior written authorization from the Gnome Foundation or Bitstream\nInc., respectively. For further information, contact: fonts at gnome dot\norg. \n\nArev Fonts Copyright\n------------------------------\n\nCopyright (c) 2006 by Tavmjong Bah. All Rights Reserved.\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the fonts accompanying this license (\"Fonts\") and\nassociated documentation files (the \"Font Software\"), to reproduce\nand distribute the modifications to the Bitstream Vera Font Software,\nincluding without limitation the rights to use, copy, merge, publish,\ndistribute, and/or sell copies of the Font Software, and to permit\npersons to whom the Font Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright and trademark notices and this permission notice\nshall be included in all copies of one or more of the Font Software\ntypefaces.\n\nThe Font Software may be modified, altered, or added to, and in\nparticular the designs of glyphs or characters in the Fonts may be\nmodified and additional glyphs or characters may be added to the\nFonts, only if the fonts are renamed to names not containing either\nthe words \"Tavmjong Bah\" or the word \"Arev\".\n\nThis License becomes null and void to the extent applicable to Fonts\nor Font Software that has been modified and is distributed under the \n\"Tavmjong Bah Arev\" names.\n\nThe Font Software may be sold as part of a larger software package but\nno copy of one or more of the Font Software typefaces may be sold by\nitself.\n\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL\nTAVMJONG BAH BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\nExcept as contained in this notice, the name of Tavmjong Bah shall not\nbe used in advertising or otherwise to promote the sale, use or other\ndealings in this Font Software without prior written authorization\nfrom Tavmjong Bah. For further information, contact: tavmjong @ free\n. fr.",
+  "url": "http://dejavu.sourceforge.net/wiki/index.php/License",
+  "files": [
+   "dejacond-400",
+   "dejacond-700",
+   "dejavu-400",
+   "dejavu-700"
+  ]
+ },
+ "Special Elite": {
+  "by": "Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence.\nhttp://www.apache.org/licenses/LICENSE-2.0.html",
+  "licence": "Apache-2.0",
+  "terms": "",
+  "url": "http://www.apache.org/licenses/LICENSE-2.0",
+  "files": [
+   "elite"
+  ]
+ },
+ "Fredoka": {
+  "by": "Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "fredoka"
+  ]
+ },
+ "Gelasio": {
+  "by": "Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "gelasio-400i"
+  ]
+ },
+ "Rubik Glitch": {
+  "by": "Copyright 2020 The Rubik Filtered Project Authors (https://github.com/NaN-xyz/Rubik-Filtered)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "glitch"
+  ]
+ },
+ "Great Vibes": {
+  "by": "Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "greatvibes"
+  ]
+ },
+ "Hachi Maru Pop": {
+  "by": "Copyright 2020 The Hachi Maru Pop Project Authors (https://github.com/noriokanisawa/HachiMaruPop)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "hachi"
+  ]
+ },
+ "Inter": {
+  "by": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "inter-300",
+   "inter-400",
+   "inter-700"
+  ]
+ },
+ "Itim": {
+  "by": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com), Copyright (c) 2014, Pablo Impallari (www.impallari.com|impallari@gmail.com)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "itim"
+  ]
+ },
+ "Kanit": {
+  "by": "Copyright 2020 The Kanit Project Authors (https://github.com/cadsondemak/kanit)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "kanit"
+  ]
+ },
+ "Kosugi Maru": {
+  "by": "Copyright 2010 The Kosugi Maru Project Authors \\(https://github.com/googlefonts/kosugi-maru\\)",
+  "licence": "Apache-2.0",
+  "terms": "",
+  "url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "files": [
+   "kosugi"
+  ]
+ },
+ "Mali SemiBold": {
+  "by": "Copyright 2018 The Mali Project Authors (https://github.com/cadsondemak/Mali)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "mali"
+  ]
+ },
+ "Permanent Marker": {
+  "by": "Copyright (c) 2010 by Font Diner, Inc. All rights reserved.",
+  "licence": "Apache-2.0",
+  "terms": "",
+  "url": "http://www.apache.org/licenses/LICENSE-2.0",
+  "files": [
+   "marker"
+  ]
+ },
+ "Michroma": {
+  "by": "Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "michroma"
+  ]
+ },
+ "Monoton": {
+  "by": "Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names \"Monoton\"",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://github.com/google/fonts/tree/main/ofl/monoton",
+  "files": [
+   "monoton"
+  ]
+ },
+ "Nosifer": {
+  "by": "Copyright (c) 2011, Typomondo, with Reserved Font Name \"Nosifer\"",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "nosifer"
+  ]
+ },
+ "Orbitron": {
+  "by": "Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: \"Orbitron\".",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "orbitron"
+  ]
+ },
+ "Pacifico": {
+  "by": "Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "pacifico"
+  ]
+ },
+ "Pirata One": {
+  "by": "Copyright (c) 2012, Rodrigo Fuenzalida, Nicolas Massi (www.taip.com.ar / abc.taip.com.ar), with Reserved Font Name 'Pirata'",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "pirata"
+  ]
+ },
+ "Playfair Display": {
+  "by": "Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name \"Playfair Display\".",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "playfair"
+  ]
+ },
+ "Press Start 2P": {
+  "by": "Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name \"Press Start 2P\"",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "press"
+  ]
+ },
+ "Sarabun": {
+  "by": "Copyright 2018 The Sarabun Project Authors (https://github.com/cadsondemak/Sarabun)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "sarabun-700",
+   "sarabun"
+  ]
+ },
+ "Silkscreen": {
+  "by": "Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "silkscreen"
+  ]
+ },
+ "Sniglet": {
+  "by": "Copyright (c) 2008, Haley Fiege (haley@kingdomofawesome.com), \nCopyright (c) 2012, Brenda Gallo (gbrenda1987@gmail.com)\nCopyright (c) 2013, Pablo Impallari (www.impallari.com|impallari@gmail.com), \nwith no Reserved Font Name.",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "sniglet"
+  ]
+ },
+ "Noto Sans Thai": {
+  "by": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "thai-200",
+   "thai-400",
+   "thai-700"
+  ]
+ },
+ "Tinos": {
+  "by": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://openfontlicense.org",
+  "files": [
+   "tinos-400",
+   "tinos-400i",
+   "tinos-700",
+   "tinos-700i"
+  ]
+ },
+ "UnifrakturCook": {
+  "by": "Copyright (c) 2010 j. 'mach' wust with Reserved Font Name UnifrakturCook.\nCopyright (c) 2009 Peter Wiegel.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "http://scripts.sil.org/OFL",
+  "files": [
+   "unifraktur"
+  ]
+ },
+ "Yusei Magic": {
+  "by": "Copyright 2020 The Yusei Magic Project Authors (https://github.com/tanukifont/YuseiMagic)",
+  "licence": "OFL-1.1",
+  "terms": "",
+  "url": "https://scripts.sil.org/OFL",
+  "files": [
+   "yusei"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8"><title>Where lines break</title>
+<pre id="out">…</pre>
+<script type="module">
+  // Breaks the words of lines.json in this browser and compares each line with the app's (examples/lines.rs → lines.app.json).
+  // How to run: engine/web/proof/lines.sh. ?with=other takes the lines from another build instead of the app: ../other/warren_web.js.
+  import init, { Words } from './pkg/warren_web.js'
+  const bytes = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${r.status} ${u}`); return new Uint8Array(await r.arrayBuffer()) }
+  const T = await (await fetch('lines.json')).json(), FACES = ['inter-400', 'inter-700', 'thai-400', 'thai-700', 'dejavu-400', 'dejavu-700', 'sarabun', 'kosugi', 'tinos-400'], LISTS = ['thaidict', 'laodict', 'khmerdict', 'burmesedict']
+  const run = (w) => { const o = {}; for (const [lang, texts] of Object.entries(T.said)) texts.forEach((t, k) => { for (const f of T.faces) for (const s of T.sizes) for (const m of T.widths) o[`${lang} ${k}|${f}|${s}|${m}`] = w.lines(t, f, s, m) }); return o }
+  await init()
+  const w = new Words(); for (const f of FACES) w.font(f, await bytes(`fonts/${f}.ttf`))
+  const without = run(w), asked = w.wants(); for (const l of LISTS) w.list(l, await bytes(`words/${l}.bin`))
+  const mine = run(w), again = w.wants()
+  const other = new URLSearchParams(location.search).get('with'), theirs = other ? await (async () => { const m = await import(`./${other}/warren_web.js`); await m.default(); const w = new m.Words(); for (const f of FACES) w.font(f, await bytes(`fonts/${f}.ttf`)); return run(w) })() : await (await fetch('lines.app.json')).json()
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), rows = {}, wrong = []
+  for (const k of Object.keys(mine)) { const [lang] = k.split(' '), f = k.split('|')[1] || 'Inter', r = (rows[`${lang}, ${f}`] ??= { all: 0, same: 0, without: 0 }); r.all++; if (same(mine[k], theirs[k])) r.same++; else wrong.push({ k, here: mine[k], there: theirs[k] }); if (same(without[k], theirs[k])) r.without++ }
+  globalThis.proof = { rows, wrong, asked, again }
+  document.getElementById('out').textContent = [`against ${other ?? 'the app'}; asked for: ${asked.join(' ')}; asked again: ${again.join(' ') || 'nothing'}`, ...Object.entries(rows).map(([k, r]) => `${k.padEnd(24)} ${r.same} of ${r.all} the same (without the lists ${r.without})`), '', ...wrong.slice(0, 12).map((x) => JSON.stringify(x))].join('\n')
+</script>

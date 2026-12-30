@@ -1,0 +1,17 @@
+[package]
+name = "warren-shell"
+version.workspace = true
+edition.workspace = true
+license = "Apache-2.0"
+repository.workspace = true
+homepage.workspace = true
+description = "The smallest shell there is: a window, a mouse and a keyboard around Warren. Start here to take it to a system of your own."
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+pollster = "1.0"
+serde_json = "1.0"
+warren-core = { path = "../core" }
+warren-host = { path = "../host" }
+wgpu = { version = "31.0.1", default-features = false, features = ["dx12", "metal", "std", "wgsl"] }
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }

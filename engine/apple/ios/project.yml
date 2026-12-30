@@ -1,0 +1,81 @@
+# The iPhone and iPad app. build.sh turns this into Warren.xcodeproj (not kept in git) and builds it; to work in Xcode: `xcodegen` here, then open it.
+name: Warren
+options:
+  bundleIdPrefix: net.watsocial
+  deploymentTarget: { iOS: "17.0" }
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEAD_CODE_STRIPPING: YES
+    # another folder for cargo when Xcode's own build is not to wait for one in a terminal
+    ENGINE: $(SRCROOT)/../..
+  configs:
+    Debug: { ENGINE_PROFILE: fast }
+    Release: { ENGINE_PROFILE: release, SWIFT_COMPILATION_MODE: wholemodule, DEBUG_INFORMATION_FORMAT: dwarf-with-dsym, DEPLOYMENT_POSTPROCESSING: YES, STRIP_INSTALLED_PRODUCT: YES, STRIP_STYLE: all }
+targets:
+  Warren:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: ["Info.plist", "*.entitlements"]
+      - path: ../shell
+        includes: ["*.swift"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.watsocial.warren
+        PRODUCT_NAME: Warren
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Warren.entitlements
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_OBJC_BRIDGING_HEADER: ../shell/warren.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: Icon-leopard Icon-satin Icon-pool Icon-chrome Icon-tokyo Icon-fire Icon-sea Icon-stars Icon-palm
+        LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks
+        LIBRARY_SEARCH_PATHS[sdk=iphoneos*]: $(ENGINE)/target/aarch64-apple-ios/$(ENGINE_PROFILE)
+        LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]: $(ENGINE)/target/aarch64-apple-ios-sim/$(ENGINE_PROFILE)
+        OTHER_LDFLAGS: -lwarren_apple
+        "ARCHS[sdk=iphonesimulator*]": arm64
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    preBuildScripts:
+      - name: The engine (Rust)
+        script: sh "$SRCROOT/engine.sh"
+        basedOnDependencyAnalysis: false
+        # a build that links before this ran would take yesterday's engine
+        outputFiles: ["$(ENGINE)/target/ios-is-built"]
+    postCompileScripts:
+      - name: Typefaces, pages, photos and films
+        script: sh "$SRCROOT/pack.sh"
+        basedOnDependencyAnalysis: false
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Warren
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [th, en]
+        CFBundleAllowMixedLocalizations: true
+        LSRequiresIPhoneOS: true
+        UIRequiredDeviceCapabilities: [arm64, metal]
+        UILaunchScreen: { UIColorName: Paper }
+        CADisableMinimumFrameDurationOnPhone: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: { UIWindowSceneSessionRoleApplication: [{ UISceneConfigurationName: Warren, UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).Window }] }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: Warren uses the camera when you take a photo, and when you turn it on so that whoever you are talking with sees you.
+        NSMicrophoneUsageDescription: Whoever you are talking with hears you while you talk. The mic is off whenever you turn it off or leave.
+        # a call goes on when the phone is locked or something else is open
+        UIBackgroundModes: [audio]
+        NSPhotoLibraryAddUsageDescription: Warren puts the photos you choose to save in your library.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes: [{ CFBundleURLName: net.watsocial.warren, CFBundleURLSchemes: [warren] }]

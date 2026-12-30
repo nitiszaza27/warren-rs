@@ -1,0 +1,21 @@
+[package]
+name = "warren-page"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license = "Apache-2.0"
+description = "Somebody's page as a document: what it may say, how it is changed, and what each year has. No graphics, no fonts."
+
+[features]
+# lets a test, or somebody looking, put years in that nobody ships (`trial` in src/years.rs)
+trial = []
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0"
+
+# what the Worker runs: build.sh turns it into ../../worker/page
+[[example]]
+name = "worker"
+crate-type = ["cdylib"]

@@ -1,0 +1,54 @@
+[workspace]
+resolver = "2"
+members = ["draw", "paint", "page", "face", "core", "host", "shell", "apple", "web", "windows"]
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+repository = "https://github.com/nitiszaza27/warren-rs"
+homepage = "https://warren.watsocial.net/open-source"
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+# Warren.exe: a damaged photo may stop whoever reads it, and nobody else (`careful` in windows/src/pics.rs)
+[profile.windows]
+inherits = "release"
+panic = "unwind"
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"
+# (they turn our shaders into the browser's once, at the start, and are a sixth of what everybody downloads)
+[profile.web.package.naga]
+opt-level = "z"
+[profile.web.package.wgpu-core]
+opt-level = "z"
+[profile.web.package.wgpu-hal]
+opt-level = "z"
+[profile.web.package.wgpu]
+opt-level = "z"
+# engine/page for the Worker: as small as it goes
+[profile.page]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+# for looking at a change quickly: cargo build --profile fast
+[profile.fast]
+inherits = "release"
+# (as the tests are built: what one has made the other can use)
+panic = "unwind"
+lto = false
+codegen-units = 16
+incremental = true
+[profile.test]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
+# it stops a test at the first file that is broken, which is what the test hands it; in the app such a file is only no picture
+[profile.dev.package.avif-parse]
+debug-assertions = false

@@ -1,0 +1,58 @@
+[package]
+name = "warren-windows"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license = "GPL-3.0-only"
+
+[[bin]]
+name = "Warren"
+path = "src/main.rs"
+
+[dependencies]
+# Narrator and the others
+accesskit = "0.25"
+accesskit_winit = { version = "0.34.3", default-features = false, features = ["rwh_06"] }
+arboard = { version = "3.7", default-features = false, features = ["image-data"] }
+# AVIF where Windows has nothing for it, without C: the parts of rav1d written for one kind of processor need an assembler
+avif-parse = "2.1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+image = { version = "0.25.10", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+memmap2 = "0.9.12"
+moxcms = "0.8"
+pollster = "1.0"
+rav1d = { version = "1.1", default-features = false, features = ["bitdepth_16", "bitdepth_8"] }
+# the system's own TLS (Schannel) and proxy settings: nothing in C to build, and its certificates are kept up to date with Windows
+reqwest = { version = "0.13.5", default-features = false, features = ["gzip", "http2", "multipart", "native-tls", "system-proxy"] }
+rfd = { version = "0.18", default-features = false }
+rodio = { version = "0.23", default-features = false, features = ["flac", "mp3", "mp4", "playback", "vorbis", "wav"] }
+serde_json = "1.0"
+tokio = { version = "1.55", default-features = false, features = ["net", "rt", "sync", "time"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+warren-core = { path = "../core" }
+warren-host = { path = "../host" }
+wgpu = { version = "31.0.1", default-features = false, features = ["dx12", "metal", "std", "wgsl"] }
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+wgpu = { version = "31.0.1", default-features = false, features = ["vulkan"] }
+windows-numerics = "0.3"
+# the same version wgpu and cpal use
+windows = { version = "0.62.2", features = [
+    "ApplicationModel_DataTransfer", "Data_Xml_Dom", "Foundation", "Foundation_Collections", "Globalization", "System_UserProfile", "UI_Notifications", "UI_ViewManagement",
+    "Win32_Globalization", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Graphics_Imaging",
+    "Win32_Media_MediaFoundation", "Win32_Networking_WinHttp", "Win32_Security_Credentials", "Win32_Storage_Packaging_Appx", "Win32_System_Com_StructuredStorage", "Win32_System_Diagnostics_Debug", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Time", "Win32_System_Variant", "Win32_System_WinRT",
+    "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSRange", "NSString"] }
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-text = "0.3"

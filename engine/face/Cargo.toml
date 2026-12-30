@@ -1,0 +1,23 @@
+[package]
+name = "warren-face"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license = "Apache-2.0"
+description = "Looks: what makes a picture of somebody's own, one of ours or one their AI drew into a face with a manner. No graphics card, no fonts, nothing from outside."
+
+[dependencies]
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+
+# what the Worker runs: build.sh turns it into ../../worker/face
+[[example]]
+name = "face_worker"
+crate-type = ["cdylib"]
+
+# our own pictures, made once: examples/face_bake/main.rs
+[[example]]
+name = "face_bake"
+path = "examples/face_bake/main.rs"

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th" data-who="out">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+<title>Warren</title>
+<script>
+  // the same moment on every system (proof/same.sh)
+  { const D = Date, T = 1798044480000; globalThis.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(T) } static now() { return T } } }
+  Object.defineProperty(globalThis, 'caches', { value: undefined }) // (nobody is signed in, nothing of an earlier walk is left, and what this browser keeps for somebody is not touched)
+</script>
+<script type="module">
+  // Walks the app through same.txt in this browser and compares every picture with the Mac app's: results in `same`, once `same.done`.
+  // (the page is the app's own, whatever it has by now, without what stands there until the engine does)
+  const here = new URL('.', location.href), wanted = new URLSearchParams(location.search).get('run'), get = (f) => fetch(new URL(f, here)) // (the app writes an address of its own up there)
+  const own = new DOMParser().parseFromString(await (await get('index.html')).text(), 'text/html')
+  document.head.append(own.querySelector('style')); for (const e of [...own.body.children]) if (!e.matches('script,link,style,#first')) document.body.append(document.adoptNode(e))
+  await import('./shell.js')
+  const w = globalThis.warren, c = document.querySelector('canvas'), nap = (ms) => new Promise((r) => setTimeout(r, ms)), out = (globalThis.same = { done: false, rows: [] })
+  const flat = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const settle = () => { for (let i = 0; i < 200; i++) w.frame(1 / 60) }
+  for (const l of (await (await get('same.txt')).text()).split('\n').filter((l) => l && l[0] !== '#')) {
+    const [run, W, H, lang, dark, steps] = l.split('|'); if (wanted !== run) continue
+    c.style.width = W + 'px'; c.style.height = H + 'px'; c.width = W * 2; c.height = H * 2; w.resize(+W, +H, 2, 0, 0); w.clock(Date.now(), 420); w.manner(lang, dark === '1'); w.front(true); await nap(2500)
+    for (const s of steps.split(';')) {
+      const [a, x, y] = s.split(' ')
+      if (a === 'key') { w.key(x); settle(); await nap(1200) }
+      if (a === 'click') { w.down(+x, +y); w.up(); settle(); await nap(1200) }
+      if (a !== 'shot') continue
+      settle(); await nap(1200); settle(); w.stand(true); for (let i = 0; i < 9; i++) w.frame(0); w.resize(+W, +H, 2, 0, 0); w.frame(0); w.stand(false)
+      flat.canvas.width = c.width; flat.canvas.height = c.height; flat.drawImage(c, 0, 0)
+      const p = flat.getImageData(0, 0, c.width, c.height).data, q = new Uint8Array(await (await get(`same/${x}.rgba`)).arrayBuffer())
+      let same = 0, near = 0, worst = 0; const n = p.length / 4, tiles = {}
+      for (let i = 0; i < p.length; i += 4) { const d = Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])); if (!d) same++; if (d <= 3) near++; else { const k = i / 4, t = `${Math.floor((k % c.width) / 100) * 50},${Math.floor(k / c.width / 100) * 50}`; tiles[t] = (tiles[t] ?? 0) + 1 } if (d > worst) worst = d }
+      out.rows.push({ name: x, size: q.length === p.length, same: +((same / n) * 100).toFixed(3), near: +((near / n) * 100).toFixed(3), worst, where: Object.entries(tiles).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t, k]) => `${t}:${k}`).join(' ') })
+      const b = await new Promise((r) => flat.canvas.toBlob(r)); (out.pics ??= {})[x] = URL.createObjectURL(b)
+    }
+  }
+  out.done = true
+</script>
+</html>

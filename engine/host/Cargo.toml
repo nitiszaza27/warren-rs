@@ -1,0 +1,26 @@
+[package]
+name = "warren-host"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license = "GPL-3.0-only"
+description = "Warren and its painter, joined: the one thing a shell for a system talks to."
+
+[features]
+sheet = ["warren-core/sheet"]
+trial = ["warren-core/trial"]
+
+[[example]]
+name = "suits"
+required-features = ["sheet"]
+
+[dependencies]
+warren-core = { path = "../core" }
+warren-paint = { path = "../paint" }
+wgpu = { version = "31.0.1", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+pollster = "1.0"
+serde_json = "1.0"

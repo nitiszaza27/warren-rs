@@ -1,0 +1,708 @@
+{
+ "rooms": [
+  {
+   "id": "me",
+   "name": "ฉัน",
+   "face": "tears",
+   "here": false,
+   "unread": 0,
+   "page": {
+    "world": "rain-window",
+    "things": [
+     {
+      "id": 1,
+      "kind": "photo",
+      "key": "tears",
+      "of": "paper",
+      "tall": {
+       "x": 150,
+       "y": 350,
+       "w": 210,
+       "r": -0.06
+      },
+      "wide": {
+       "x": 240,
+       "y": 400,
+       "w": 250,
+       "r": -0.05
+      }
+     },
+     {
+      "id": 2,
+      "kind": "word",
+      "text": "ห้องของฉัน",
+      "font": "charm",
+      "of": "pearl",
+      "colour": 0,
+      "tall": {
+       "x": 195,
+       "y": 165,
+       "w": 318,
+       "r": 0
+      },
+      "wide": {
+       "x": 300,
+       "y": 130,
+       "w": 470,
+       "r": 0
+      }
+     },
+     {
+      "id": 3,
+      "kind": "word",
+      "text": "do not disturb",
+      "font": "anton",
+      "of": "foil",
+      "colour": 0,
+      "tall": {
+       "x": 268,
+       "y": 500,
+       "w": 170,
+       "r": 0.09
+      },
+      "wide": {
+       "x": 390,
+       "y": 560,
+       "w": 210,
+       "r": 0.07
+      }
+     },
+     {
+      "id": 4,
+      "kind": "note",
+      "title": "ยินดีต้อนรับ",
+      "text": "กดค้างที่ของชิ้นไหนก็ได้ แล้วจัดห้องนี้ให้เป็นของคุณ",
+      "of": "glass",
+      "tall": {
+       "x": 195,
+       "y": 610,
+       "w": 320,
+       "r": 0
+      },
+      "wide": {
+       "x": 610,
+       "y": 330,
+       "w": 300,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": []
+  },
+  {
+   "id": "nyx",
+   "name": "nyx",
+   "face": "black-nails",
+   "here": true,
+   "unread": 0,
+   "page": {
+    "world": "tokyo-rain",
+    "things": [
+     {
+      "id": 1,
+      "kind": "word",
+      "text": "nyx",
+      "font": "pirata",
+      "of": "chrome",
+      "colour": 0,
+      "tall": {
+       "x": 195,
+       "y": 170,
+       "w": 270,
+       "r": 0
+      },
+      "wide": {
+       "x": 275,
+       "y": 140,
+       "w": 400,
+       "r": 0
+      }
+     },
+     {
+      "id": 2,
+      "kind": "photo",
+      "key": "black-nails",
+      "of": "paper",
+      "tall": {
+       "x": 175,
+       "y": 400,
+       "w": 226,
+       "r": -0.07
+      },
+      "wide": {
+       "x": 230,
+       "y": 440,
+       "w": 262,
+       "r": -0.06
+      }
+     },
+     {
+      "id": 3,
+      "kind": "word",
+      "text": "it’s not a phase",
+      "font": "anton",
+      "of": "foil",
+      "colour": 0,
+      "tall": {
+       "x": 264,
+       "y": 532,
+       "w": 176,
+       "r": 0.1
+      },
+      "wide": {
+       "x": 355,
+       "y": 612,
+       "w": 205,
+       "r": 0.08
+      }
+     },
+     {
+      "id": 4,
+      "kind": "song",
+      "title": "ฝนยังไม่หยุด",
+      "by": "midnight drive",
+      "key": "neon-rain",
+      "tall": {
+       "x": 195,
+       "y": 641,
+       "w": 350,
+       "r": 0
+      },
+      "wide": {
+       "x": 610,
+       "y": 560,
+       "w": 320,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": [
+    {
+     "text": "ฝนตกหนักมาก อยู่ไหนแล้ว"
+    },
+    {
+     "me": true,
+     "text": "หน้าเซเว่น มองขึ้นมาสิ"
+    },
+    {
+     "photo": "neon-rain"
+    },
+    {
+     "text": "เห็นแล้ว 555 รอแป๊บ"
+    },
+    {
+     "me": true,
+     "text": "เพลงในห้องเธอเพราะอะ เปิดค้างไว้เลย"
+    }
+   ]
+  },
+  {
+   "id": "ravyn",
+   "name": "ravyn",
+   "face": "goth-bw",
+   "here": false,
+   "unread": 1,
+   "page": {
+    "world": "candles",
+    "things": [
+     {
+      "id": 1,
+      "kind": "photo",
+      "key": "goth-bw",
+      "of": "paper",
+      "tall": {
+       "x": 261,
+       "y": 192,
+       "w": 186,
+       "r": 0.09
+      },
+      "wide": {
+       "x": 560,
+       "y": 230,
+       "w": 250,
+       "r": 0.07
+      }
+     },
+     {
+      "id": 2,
+      "kind": "photo",
+      "key": "liner",
+      "of": "paper",
+      "tall": {
+       "x": 119,
+       "y": 300,
+       "w": 150,
+       "r": -0.11
+      },
+      "wide": {
+       "x": 330,
+       "y": 330,
+       "w": 200,
+       "r": -0.1
+      }
+     },
+     {
+      "id": 3,
+      "kind": "word",
+      "text": "ravyn",
+      "font": "greatvibes",
+      "of": "gold",
+      "colour": 0,
+      "tall": {
+       "x": 195,
+       "y": 470,
+       "w": 330,
+       "r": 0
+      },
+      "wide": {
+       "x": 330,
+       "y": 560,
+       "w": 470,
+       "r": 0
+      }
+     },
+     {
+      "id": 4,
+      "kind": "song",
+      "title": "wax & wane",
+      "by": "ravyn’s tape",
+      "key": "goth-bw",
+      "tall": {
+       "x": 195,
+       "y": 641,
+       "w": 350,
+       "r": 0
+      },
+      "wide": {
+       "x": 640,
+       "y": 640,
+       "w": 300,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": [
+    {
+     "text": "light one for me"
+    },
+    {
+     "me": true,
+     "text": "จุดให้แล้ว หอมมาก"
+    },
+    {
+     "text": "คืนนี้ใครอยู่ถึงตีสามบ้าง"
+    }
+   ]
+  },
+  {
+   "id": "bat",
+   "name": "glitter bat",
+   "face": "teal",
+   "here": true,
+   "unread": 0,
+   "page": {
+    "world": "sunset-waves",
+    "things": [
+     {
+      "id": 1,
+      "kind": "photo",
+      "key": "teal",
+      "of": "round",
+      "tall": {
+       "x": 195,
+       "y": 184,
+       "w": 200,
+       "r": 0
+      },
+      "wide": {
+       "x": 210,
+       "y": 250,
+       "w": 280,
+       "r": 0
+      }
+     },
+     {
+      "id": 2,
+      "kind": "word",
+      "text": "glitter bat",
+      "font": "sniglet",
+      "of": "pearl",
+      "colour": 0,
+      "tall": {
+       "x": 195,
+       "y": 342,
+       "w": 336,
+       "r": 0
+      },
+      "wide": {
+       "x": 540,
+       "y": 230,
+       "w": 400,
+       "r": 0
+      }
+     },
+     {
+      "id": 3,
+      "kind": "note",
+      "title": "ทะเลตอนหกโมงเย็น",
+      "text": "ใครว่างมานั่งด้วยกันได้นะ",
+      "of": "glass",
+      "tall": {
+       "x": 195,
+       "y": 466,
+       "w": 310,
+       "r": 0
+      },
+      "wide": {
+       "x": 560,
+       "y": 390,
+       "w": 320,
+       "r": 0
+      }
+     },
+     {
+      "id": 4,
+      "kind": "word",
+      "text": "glitter is a lifestyle",
+      "font": "anton",
+      "of": "foil",
+      "colour": 0,
+      "tall": {
+       "x": 255,
+       "y": 566,
+       "w": 196,
+       "r": -0.06
+      },
+      "wide": {
+       "x": 300,
+       "y": 440,
+       "w": 230,
+       "r": -0.07
+      }
+     },
+     {
+      "id": 5,
+      "kind": "song",
+      "title": "low tide",
+      "by": "sun goes, i stay",
+      "key": "teal",
+      "tall": {
+       "x": 195,
+       "y": 641,
+       "w": 350,
+       "r": 0
+      },
+      "wide": {
+       "x": 560,
+       "y": 560,
+       "w": 320,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": [
+    {
+     "text": "พระอาทิตย์จะตกแล้ว มาเร็ว"
+    },
+    {
+     "me": true,
+     "text": "กำลังไป!"
+    }
+   ]
+  },
+  {
+   "id": "skelly",
+   "name": "skelly",
+   "face": "fringe",
+   "here": false,
+   "unread": 0,
+   "page": {
+    "world": "pine-fog",
+    "things": [
+     {
+      "id": 1,
+      "kind": "word",
+      "text": "rattling around",
+      "font": "anton",
+      "of": "foil",
+      "colour": 0,
+      "tall": {
+       "x": 122,
+       "y": 112,
+       "w": 168,
+       "r": -0.09
+      },
+      "wide": {
+       "x": 180,
+       "y": 90,
+       "w": 210,
+       "r": -0.08
+      }
+     },
+     {
+      "id": 2,
+      "kind": "word",
+      "text": "skelly",
+      "font": "greatvibes",
+      "of": "neon",
+      "colour": 1,
+      "tall": {
+       "x": 195,
+       "y": 265,
+       "w": 330,
+       "r": 0
+      },
+      "wide": {
+       "x": 330,
+       "y": 270,
+       "w": 520,
+       "r": 0
+      }
+     },
+     {
+      "id": 3,
+      "kind": "photo",
+      "key": "fringe",
+      "of": "paper",
+      "tall": {
+       "x": 274,
+       "y": 486,
+       "w": 158,
+       "r": 0.08
+      },
+      "wide": {
+       "x": 620,
+       "y": 440,
+       "w": 220,
+       "r": 0.07
+      }
+     },
+     {
+      "id": 4,
+      "kind": "song",
+      "title": "no signal",
+      "by": "basement demo",
+      "key": "fringe",
+      "tall": {
+       "x": 195,
+       "y": 641,
+       "w": 350,
+       "r": 0
+      },
+      "wide": {
+       "x": 270,
+       "y": 560,
+       "w": 330,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": [
+    {
+     "text": "ได้ยินเสียงในป่าปะ"
+    },
+    {
+     "me": true,
+     "text": "ไม่!! อย่าเริ่ม"
+    }
+   ]
+  },
+  {
+   "id": "moth",
+   "name": "moth",
+   "face": "split-dye",
+   "here": false,
+   "unread": 0,
+   "page": {
+    "world": "milky-way",
+    "things": [
+     {
+      "id": 1,
+      "kind": "photo",
+      "key": "split-dye",
+      "of": "glass",
+      "tall": {
+       "x": 195,
+       "y": 262,
+       "w": 346,
+       "r": 0
+      },
+      "wide": {
+       "x": 270,
+       "y": 310,
+       "w": 400,
+       "r": 0
+      }
+     },
+     {
+      "id": 2,
+      "kind": "word",
+      "text": "moth",
+      "font": "bodoni",
+      "of": "glass",
+      "colour": 0,
+      "tall": {
+       "x": 195,
+       "y": 540,
+       "w": 300,
+       "r": 0
+      },
+      "wide": {
+       "x": 620,
+       "y": 260,
+       "w": 300,
+       "r": 0
+      }
+     },
+     {
+      "id": 3,
+      "kind": "song",
+      "title": "3 a.m. radio",
+      "by": "moth mother",
+      "key": "split-dye",
+      "tall": {
+       "x": 195,
+       "y": 641,
+       "w": 350,
+       "r": 0
+      },
+      "wide": {
+       "x": 620,
+       "y": 400,
+       "w": 290,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": [
+    {
+     "text": "made of dust"
+    }
+   ]
+  },
+  {
+   "id": "kiki",
+   "name": "kiki",
+   "face": "red-neon",
+   "here": false,
+   "unread": 3,
+   "page": {
+    "world": "snow-city",
+    "things": [
+     {
+      "id": 1,
+      "kind": "photo",
+      "key": "split-dye",
+      "of": "paper",
+      "tall": {
+       "x": 125,
+       "y": 197,
+       "w": 178,
+       "r": -0.12
+      },
+      "wide": {
+       "x": 200,
+       "y": 240,
+       "w": 230,
+       "r": -0.1
+      }
+     },
+     {
+      "id": 2,
+      "kind": "photo",
+      "key": "red-neon",
+      "of": "paper",
+      "tall": {
+       "x": 262,
+       "y": 265,
+       "w": 192,
+       "r": 0.07
+      },
+      "wide": {
+       "x": 390,
+       "y": 300,
+       "w": 240,
+       "r": 0.07
+      }
+     },
+     {
+      "id": 3,
+      "kind": "word",
+      "text": "cold hands club",
+      "font": "anton",
+      "of": "foil",
+      "colour": 0,
+      "tall": {
+       "x": 133,
+       "y": 392,
+       "w": 170,
+       "r": -0.08
+      },
+      "wide": {
+       "x": 230,
+       "y": 470,
+       "w": 200,
+       "r": -0.07
+      }
+     },
+     {
+      "id": 4,
+      "kind": "word",
+      "text": "kiki",
+      "font": "sniglet",
+      "of": "neon",
+      "colour": 0,
+      "tall": {
+       "x": 195,
+       "y": 500,
+       "w": 250,
+       "r": 0
+      },
+      "wide": {
+       "x": 620,
+       "y": 300,
+       "w": 300,
+       "r": 0
+      }
+     },
+     {
+      "id": 5,
+      "kind": "song",
+      "title": "last bus",
+      "by": "kiki xo",
+      "key": "red-neon",
+      "tall": {
+       "x": 195,
+       "y": 641,
+       "w": 350,
+       "r": 0
+      },
+      "wide": {
+       "x": 600,
+       "y": 500,
+       "w": 300,
+       "r": 0
+      }
+     }
+    ]
+   },
+   "talk": [
+    {
+     "text": "หนาวมากกก"
+    },
+    {
+     "text": "มือแข็งพิมพ์ไม่ได้แล้ว"
+    },
+    {
+     "text": "แต่ก็ยังพิมพ์"
+    }
+   ]
+  }
+ ]
+}

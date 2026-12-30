@@ -1,0 +1,5 @@
+# The same steps on every system: run | width | height | language | dark | steps ("shot name" takes the picture).
+# 840 high: a Mac's window has to fit between the menu bar and the Dock, or it is made smaller and is another size than the rest
+desk|1470|840|th|1|shot front;key 1;shot feed;key 3;shot crews;click 640 200;shot crew;key 4;click 150 411;shot chat;key 5;shot people;key 2;shot page1;key down;shot page2;key down;shot page3;key down;shot page4;key down;shot page5
+phone|390|840|en|0|shot phone-front;key 1;shot phone-feed;key 3;shot phone-crews;key 4;shot phone-chats;key 5;shot phone-people;key 2;shot phone-page
+moods|1470|840|th|0|key 1;click 1440 22;shot moods-page;click 1165 22;shot moods-ready;click 597 476;shot moods;click 735 715;shot moods-times;click 735 769;shot moods-wheels

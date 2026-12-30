@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><title>stand-in</title><script>
+// One connection for each session. What somebody sends is kept by its name; whoever asks for it gets it on a connection of their own.
+const all = new Map(); // session → { pc, tracks: name → MediaStreamTrack, mids: mid → { name, from } }
+const tell = (x) => (globalThis.webkit?.messageHandlers?.tell ? webkit.messageHandlers.tell.postMessage(String(x)) : void fetch('/tell', { method: 'POST', body: String(x) }));
+const gathered = (pc) => pc.iceGatheringState === 'complete' ? null : new Promise((r) => { const t = setTimeout(r, 1500); pc.addEventListener('icegatheringstatechange', () => pc.iceGatheringState === 'complete' && (clearTimeout(t), r())); });
+const at = (id) => { const s = all.get(id); if (!s) throw new Error('no such session'); return s; };
+const does = {
+  new() {
+    const id = crypto.randomUUID().replaceAll('-', ''), pc = new RTCPeerConnection({ bundlePolicy: 'max-bundle' });
+    all.set(id, { pc, tracks: new Map(), given: new Map() });
+    pc.onconnectionstatechange = () => { tell(`${id.slice(0, 6)} ${pc.connectionState}`); if (['closed', 'failed'].includes(pc.connectionState)) all.delete(id); };
+    return { sessionId: id };
+  },
+  async tracks_new({ session, sessionDescription, tracks }) {
+    const s = at(session);
+    if (tracks[0].location === 'local') {
+      await s.pc.setRemoteDescription(sessionDescription);
+      for (const t of tracks) s.tracks.set(t.trackName, s.pc.getTransceivers().find((x) => x.mid === t.mid).receiver.track);
+      await s.pc.setLocalDescription(await s.pc.createAnswer()); await gathered(s.pc);
+      return { sessionDescription: { type: 'answer', sdp: s.pc.localDescription.sdp }, tracks: tracks.map((t) => ({ mid: t.mid, trackName: t.trackName })) };
+    }
+    const out = [], fresh = [];
+    for (const t of tracks) {
+      const track = all.get(t.sessionId)?.tracks.get(t.trackName);
+      if (!track) { out.push({ ...t, errorCode: 'not_found_track_error', errorDescription: 'nobody sends that' }); continue; }
+      fresh.push([t, s.pc.addTransceiver(track, { direction: 'sendonly' })]);
+    }
+    if (!fresh.length) return { tracks: out };
+    await s.pc.setLocalDescription(await s.pc.createOffer()); await gathered(s.pc);
+    return { requiresImmediateRenegotiation: true, sessionDescription: { type: 'offer', sdp: s.pc.localDescription.sdp }, tracks: [...out, ...fresh.map(([t, x]) => ({ sessionId: t.sessionId, trackName: t.trackName, mid: x.mid }))] };
+  },
+  async renegotiate({ session, sessionDescription }) { await at(session).pc.setRemoteDescription(sessionDescription); return {}; },
+  async tracks_close({ session, sessionDescription, tracks }) {
+    const s = at(session);
+    for (const { mid } of tracks) { const t = s.pc.getTransceivers().find((x) => x.mid === mid); for (const [k, v] of s.tracks) if (v === t?.receiver.track) s.tracks.delete(k); }
+    if (!sessionDescription) return { tracks };
+    await s.pc.setRemoteDescription(sessionDescription); await s.pc.setLocalDescription(await s.pc.createAnswer()); await gathered(s.pc);
+    return { sessionDescription: { type: 'answer', sdp: s.pc.localDescription.sdp }, tracks };
+  },
+  // how much came in and went out of each: `curl 127.0.0.1:5188/stats`
+  async stats() {
+    const sessions = [];
+    for (const [id, s] of all) { const r = [...(await s.pc.getStats()).values()]; sessions.push({ id: id.slice(0, 6), state: s.pc.connectionState, in: r.filter((x) => x.type === 'inbound-rtp').map((x) => `${x.kind} ${x.bytesReceived}`), out: r.filter((x) => x.type === 'outbound-rtp').map((x) => `${x.kind} ${x.bytesSent}`) }); }
+    return { sessions };
+  },
+};
+// one thing at a time for each session, as the real one wants it
+const line = new Map();
+(async () => {
+  // (the first one takes seconds on a machine that has much to do: that is not somebody's call to wait for)
+  { const pc = new RTCPeerConnection(); pc.addTransceiver('audio'); await pc.setLocalDescription(await pc.createOffer()); pc.close(); }
+  tell('the page is there');
+  for (;;) {
+    let jobs = [];
+    try { jobs = await (await fetch('/next')).json(); } catch { await new Promise((r) => setTimeout(r, 500)); }
+    for (const j of jobs) {
+      const k = j.session ?? j.id, before = line.get(k) ?? Promise.resolve();
+      line.set(k, before.then(async () => { let r; try { r = await does[j.do](j); } catch (e) { tell(`${j.do}: ${e}`); r = { error: String(e) }; } await fetch('/done', { method: 'POST', body: JSON.stringify({ ...r, id: j.id }) }); }));
+    }
+  }
+})();
+</script>

@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><title>the browser that is none</title><body style="margin:0;background:#222"><script>
+// The tab, drawn: a first page, what is found, a page with a field and a question on it. It answers what robot.ts asks of a Chrome, and sends its picture to whoever is in the room.
+const W = 1280, H = 720, START = 'https://start.invalid/', rooms = new Map();
+const line = new WebSocket(`ws://${location.host}/page`); const say = (x) => line.send(JSON.stringify(x)); line.onclose = () => setTimeout(() => location.reload(), 1500);
+const host = (u) => new URL(u).hostname.replace(/^www\./, ''), b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))), un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const FOUND = [['ร้านข้าวมันไก่ 5 ร้านใกล้ BTS ที่คนแถวนั้นกินจริง', 'aroi-mak.example/khao-man-kai'], ['ตารางหนังเข้าใหม่สัปดาห์นี้ ครบทุกโรง', 'nang-mai.example/this-week'], ['กีตาร์มือสอง สภาพดี นัดรับได้', 'muesong.example/guitar'], ['เที่ยวน่านสามวันสองคืน งบสามพัน', 'pai-nan.example/3-days']];
+class Tab {
+  constructor(name) {
+    this.name = name; this.c = document.createElement('canvas'); [this.c.width, this.c.height] = [W, H]; this.c.style.cssText = 'width:640px;display:block;margin:8px'; document.body.append(this.c); this.g = this.c.getContext('2d'); this.past = [START]; this.at = 0; this.text = {}; this.focus = ''; this.down = 0; this.clip = ''; this.links = []; this.ask = null; this.said = []; this.who = new Map();
+    this.t = setInterval(() => this.draw(), 66); this.draw(); this.stream = this.c.captureStream(15); const ac = new AudioContext(), to = ac.createMediaStreamDestination(), o = ac.createOscillator(), v = ac.createGain(); v.gain.value = 0.02; o.frequency.value = 196; o.connect(v).connect(to); o.start(); this.stream.addTrack(to.stream.getAudioTracks()[0]); this.ac = ac;
+  }
+  get url() { return this.past[this.at]; }
+  go(url) { if (url !== this.url) { this.past = [...this.past.slice(0, this.at + 1), url]; this.at++; } this.load(); }
+  load() { this.focus = ''; this.down = 0; this.waits = true; say({ t: 'event', room: this.name, method: 'Page.frameStartedLoading', params: { frameId: 'F' } }); setTimeout(() => { this.waits = false; say({ t: 'event', room: this.name, method: 'Page.frameNavigated', params: { frame: { id: 'F', url: this.url } } }); say({ t: 'event', room: this.name, method: 'Page.frameStoppedLoading', params: { frameId: 'F' } }); }, 350); }
+  get title() { if (this.url === START) return ''; const q = new URL(this.url).searchParams.get('q'); return q ? `${q} - ค้นหา` : FOUND.find((f) => this.url.endsWith(f[1]))?.[0] ?? host(this.url); }
+  // ---- the page
+  field(id, x, y, w, hint) { const g = this.g, t = this.text[id] ?? '', on = this.focus === id; g.fillStyle = '#fff'; g.strokeStyle = on ? '#2a62d9' : '#c9c4ba'; g.lineWidth = on ? 3 : 2; g.beginPath(); g.roundRect(x, y, w, 58, 12); g.fill(); g.stroke(); g.font = '26px sans-serif'; g.fillStyle = t ? '#1b1a18' : '#8f897e'; g.fillText(t || hint, x + 20, y + 38, w - 40); if (on && Date.now() % 1000 < 550) { g.fillStyle = '#1b1a18'; g.fillRect(x + 21 + (t ? g.measureText(t).width : 0), y + 14, 2, 30); } this.links.push([x, y, w, 58, () => (this.focus = id)]); }
+  draw() {
+    const g = this.g; this.links = []; g.fillStyle = '#f7f4ee'; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic'; const y0 = -this.down;
+    if (this.url === START) { g.fillStyle = '#1b1a18'; g.font = '700 58px sans-serif'; g.fillText('จะไปไหนกันดี', 120, 190); this.field('q', 120, 240, 860, 'หาอะไรสักอย่าง'); g.font = '600 26px sans-serif'; FOUND.forEach(([t, u], i) => { const x = 120 + (i % 2) * 530, y = 360 + Math.floor(i / 2) * 130; g.fillStyle = ['#f0c14b', '#7ec4a5', '#e58f7b', '#8fb1e8'][i]; g.beginPath(); g.roundRect(x, y, 500, 104, 14); g.fill(); g.fillStyle = '#1b1a18'; g.fillText(t, x + 22, y + 60, 456); this.links.push([x, y, 500, 104, () => this.go('https://' + u)]); }); }
+    else if (host(this.url) === 'search.example') { g.fillStyle = '#1b1a18'; g.font = '700 40px sans-serif'; g.fillText(new URL(this.url).searchParams.get('q') ?? '', 120, 100 + y0); for (let i = 0; i < 9; i++) { const [t, u] = FOUND[i % 4], y = 160 + i * 116 + y0; g.fillStyle = '#1a4fc0'; g.font = '600 30px sans-serif'; g.fillText(t, 120, y + 30); g.fillStyle = '#6d675d'; g.font = '22px sans-serif'; g.fillText(u, 120, y + 64); this.links.push([120, y, 900, 70, () => this.go('https://' + u)]); } }
+    else { g.fillStyle = '#e58f7b'; g.fillRect(0, y0, W, 210); g.fillStyle = '#1b1a18'; g.font = '700 46px sans-serif'; g.fillText(this.title, 120, 290 + y0, 1040); g.font = '27px sans-serif'; ['เดินจากสถานีไม่ถึงห้านาที เปิดตั้งแต่หกโมงเช้า', 'น้ำจิ้มรสจัด ไก่นุ่ม ข้าวไม่มันเกินไป', 'ไปหลังบ่ายโมงของมักจะหมด'].forEach((t, i) => g.fillText(t, 120, 350 + i * 44 + y0)); this.field('say', 120, 480 + y0, 760, 'เขียนอะไรถึงเจ้าของร้าน'); g.fillStyle = '#1b1a18'; g.beginPath(); g.roundRect(900, 480 + y0, 190, 58, 12); g.fill(); g.fillStyle = '#fff'; g.font = '600 25px sans-serif'; g.fillText('ลบทั้งหมด', 938, 518 + y0); this.links.push([900, 480 + y0, 190, 58, () => { this.ask = true; say({ t: 'event', room: this.name, method: 'Page.javascriptDialogOpening', params: { type: 'confirm', message: 'ลบที่เขียนไว้ทั้งหมดเลยไหม', url: this.url } }); }]); g.fillStyle = '#1b1a18'; g.font = '26px sans-serif'; this.said.forEach((t, i) => g.fillText(t, 120, 600 + i * 42 + y0)); }
+    if (this.waits) { g.fillStyle = '#2a62d9'; g.fillRect(0, 0, W * 0.6, 5); }
+  }
+  enter() { const t = (this.text[this.focus] ?? '').trim(); if (!t) return; if (this.focus === 'q') this.go(`https://search.example/?q=${encodeURIComponent(t)}`); else this.said.push(t); this.text[this.focus] = ''; }
+  cdp(m, p) {
+    switch (m) {
+      case 'Page.getFrameTree': return { frameTree: { frame: { id: 'F' } } }; case 'Page.createIsolatedWorld': return { executionContextId: 1 };
+      case 'Page.navigate': this.go(p.url); return {}; case 'Page.reload': this.load(); return {}; case 'Page.getNavigationHistory': return { currentIndex: this.at, entries: this.past.map((_, id) => ({ id })) }; case 'Page.navigateToHistoryEntry': this.at = p.entryId; this.load(); return {};
+      case 'Runtime.evaluate': return { result: { value: p.expression.includes('selection') ? this.text[this.focus] ?? '' : JSON.stringify({ w: W, h: H, edit: !!this.focus, video: false, url: this.url, title: this.title }) } };
+      case 'Page.handleJavaScriptDialog': this.ask = null; if (p.accept) this.said = []; say({ t: 'event', room: this.name, method: 'Page.javascriptDialogClosed', params: {} }); return {};
+      case 'Input.dispatchMouseEvent': if (p.type === 'mouseWheel') this.down = Math.max(0, Math.min(760, this.down + p.deltaY)); if (p.type === 'mousePressed' && p.button === 'left') { this.focus = ''; const l = this.links.findLast(([x, y, w, h]) => p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h); l?.[4](); } return {};
+      case 'Input.insertText': if (this.focus) this.text[this.focus] = (this.text[this.focus] ?? '') + p.text; return {};
+      case 'Input.dispatchKeyEvent': if (/keydown/i.test(p.type)) { if (p.key === 'Backspace' && this.focus) this.text[this.focus] = [...(this.text[this.focus] ?? '')].slice(0, -1).join(''); if (p.key === 'Enter') this.enter(); if (p.key === 'ArrowDown') this.down = Math.min(760, this.down + 60); if (p.key === 'ArrowUp') this.down = Math.max(0, this.down - 60); if (p.text && p.key.length === 1 && this.focus) this.text[this.focus] = (this.text[this.focus] ?? '') + p.text; } return {};
+    } return {};
+  }
+  // ---- whoever is in the room: one connection that sends to them, one that hears them
+  lines(who) { let l = this.who.get(who); if (!l) this.who.set(who, (l = {})); return l; }
+  async come(who) {
+    this.go2(who); const l = this.lines(who), pc = (l.out = new RTCPeerConnection()); pc.onicecandidate = (e) => e.candidate && say({ t: 'ice', room: this.name, who, sends: false, ice: e.candidate.toJSON() }); l.sure = pc.createDataChannel('_reliable', { ordered: true }); l.may = pc.createDataChannel('_lossy', { ordered: false, maxRetransmits: 0 }); for (const t of this.stream.getTracks()) pc.addTrack(t, this.stream);
+    const o = await pc.createOffer(); await pc.setLocalDescription(o); let kind = ''; return pc.localDescription.sdp.split('\r\n').map((s) => { if (s.startsWith('m=')) kind = s.slice(2, 7); return s.startsWith('a=msid:') || / msid:/.test(s) ? s.replace(/msid:\S+/, `msid:PA_browser|TR_${kind}`) : s; }).join('\r\n');
+  }
+  async offer(who, sdp) { const l = this.lines(who), pc = (l.inn ??= new RTCPeerConnection()); pc.onicecandidate = (e) => e.candidate && say({ t: 'ice', room: this.name, who, sends: true, ice: e.candidate.toJSON() }); pc.ondatachannel = (e) => { e.channel.binaryType = 'arraybuffer'; e.channel.onmessage = (m) => say({ t: 'data', room: this.name, who, bytes: b64(m.data) }); }; await pc.setRemoteDescription({ type: 'offer', sdp }); await pc.setLocalDescription(await pc.createAnswer()); for (const c of l.early?.inn ?? []) await pc.addIceCandidate(c).catch(() => {}); return pc.localDescription.sdp; }
+  async ice(who, sends, c) { const l = this.lines(who), k = sends ? 'out' : 'inn', pc = l[k]; if (pc?.remoteDescription) return pc.addIceCandidate(c); ((l.early ??= { inn: [], out: [] })[k]).push(c); }
+  data(who, may, bytes) { const l = this.who.get(who), d = may ? l?.may : l?.sure; if (d?.readyState === 'open') d.send(bytes); else if (!may && d) d.addEventListener('open', () => d.send(bytes), { once: true }); }
+  go2(who) { const l = this.who.get(who); l?.out?.close(); if (l) l.out = null; }
+  gone(who) { const l = this.who.get(who); l?.out?.close(); l?.inn?.close(); this.who.delete(who); }
+  shut() { clearInterval(this.t); for (const w of this.who.keys()) this.gone(w); this.ac.close(); this.c.remove(); }
+}
+line.onmessage = async (e) => {
+  const m = JSON.parse(e.data); let value = null, error; try {
+    if (m.does === 'open') rooms.set(m.room, new Tab(m.room)); const t = rooms.get(m.room);
+    if (m.does === 'shut') (t?.shut(), rooms.delete(m.room)); else if (!t) throw new Error('no such room');
+    else if (m.does === 'cdp') value = t.cdp(m.method, m.params); else if (m.does === 'come') value = await t.come(m.who); else if (m.does === 'offer') value = await t.offer(m.who, m.sdp); else if (m.does === 'answer') { const l = t.lines(m.who); await l.out.setRemoteDescription({ type: 'answer', sdp: m.sdp }); for (const c of l.early?.out ?? []) await l.out.addIceCandidate(c).catch(() => {}); } else if (m.does === 'ice') await t.ice(m.who, m.sends, m.ice); else if (m.does === 'data') t.data(m.who, m.may, un64(m.bytes)); else if (m.does === 'go') t.gone(m.who);
+  } catch (x) { error = String(x); } say({ id: m.id, value: value ?? {}, error });
+};
+</script>

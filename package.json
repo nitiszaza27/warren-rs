@@ -1,0 +1,20 @@
+{
+  "name": "warren-rs",
+  "private": true,
+  "type": "module",
+  "description": "Only for the page that carries calls (engine/live) and for packing the browser build (engine/web). The app itself is Rust.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "art": "node engine/art.mjs",
+    "live": "node engine/live/build.mjs",
+    "web": "sh engine/web/build.sh"
+  },
+  "dependencies": {
+    "livekit-client": "^2.26.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.3.8"
+  }
+}

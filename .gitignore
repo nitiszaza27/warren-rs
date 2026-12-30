@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+engine/target/
+engine/build/
+engine/out/
+# what engine/art.mjs fetches (NOTICE.md)
+engine/eras/art/*
+!engine/eras/art/sizes.json
+engine/apple/ios/App/Assets.xcassets/Icon-*/icon.png
+public/

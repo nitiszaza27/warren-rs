@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="{{lang}}" data-who="%in%" data-key="%key%">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<title>Warren</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/icon/180.png"><meta name="apple-mobile-web-app-title" content="Warren">
+<meta name="theme-color" content="#131313" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#fff" media="(prefers-color-scheme:light)">
+<style>
+  html{--paper:#fff;--ink:#121212;--soft:#6e6e6f;--line:#dedee0;--lift:#f1f1f3}
+  @media(prefers-color-scheme:dark){html{--paper:#131313;--ink:#f5f5f5;--soft:#9e9e9e;--line:#333334;--lift:#282828}}
+  html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  /* a phone on its side: everything stands beside the notch, and what is fixed is fixed to this */
+  @media(orientation:landscape) and (max-height:500px){body{margin:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);transform:translate(0)}}
+  canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+  /* moving pictures of whoever is in a call, and what is on together (together.js), where the engine leaves a place for them */
+  #pics,#show{position:fixed;inset:0;pointer-events:none}
+  #show>*{pointer-events:auto}
+  .t{position:fixed;resize:none;overflow:hidden;border:0;padding:0;margin:0;background:none;color:#fff;caret-color:#fff;outline:none;font:16px/28px room,roomth,sans-serif;pointer-events:none}
+  .t:focus{pointer-events:auto;user-select:text;-webkit-user-select:text}
+  /* the window in words (aloud.js): there for whoever listens, seen by nobody but for the ring round what the keys have reached */
+  main{outline:none}
+  main>:not(.t),main [role=tab]{position:fixed;margin:0;padding:0;border:0;background:none;color:transparent;font:16px/1.2 system-ui;overflow:hidden;white-space:nowrap;pointer-events:none;appearance:none;border-radius:8px}
+  main>[role=tablist]{position:static;overflow:visible}
+  main :focus-visible:not(.t){outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #000}
+  #log{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #listen{position:fixed;z-index:1;left:12px;top:calc(env(safe-area-inset-top) + 6px);height:44px;padding:0 20px;border:0;border-radius:22px;background:#f4f4f4;color:#121212;font:700 14px/44px room,roomth,sans-serif;opacity:0;pointer-events:none}
+  #listen:focus{opacity:1;pointer-events:auto;outline:3px solid #fff;box-shadow:0 0 0 6px #000}
+  /* what stands here until the engine does (first.js). Every measure is the engine's own: core/src/app/bar.rs */
+  #first{position:fixed;inset:0;overflow:hidden;background:var(--paper);font:13.5px/19.2px room,roomth,system-ui;color:var(--soft);transition:opacity .25s;--top:calc(44px + env(safe-area-inset-top));--foot:calc(50px + env(safe-area-inset-bottom))}
+  #first.gone{opacity:0;pointer-events:none}
+  #first svg{fill:currentColor;display:block;flex:none}
+  /* (the colour of whoever is there is the engine's to know) */
+  #first{--own:var(--ink)}
+  #first header{position:absolute;inset:0 0 auto;height:44px;padding-top:env(safe-area-inset-top);background:var(--paper);box-shadow:inset 0 -1px var(--line)}
+  #first header>*{position:absolute;margin-top:env(safe-area-inset-top)}
+  #first nav{display:flex}
+  #first nav i{font-style:normal;position:relative;display:flex}
+  #first nav b{font-weight:inherit;display:grid}
+  #first nav b::after{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden}
+  #first nav .full{display:none}
+  #first .here .full{display:block} #first .here .line{display:none}
+  #first .you{right:14px;border-radius:50%;background:var(--lift)}
+  #first .plus,#first .bell,#first .back{color:var(--ink)} #first .plus{display:grid;place-content:center}
+  #first .under{position:absolute;inset:var(--top) 0 0;overflow:hidden}
+  #first .under img{display:block;width:100%}
+  #first .last{position:absolute;inset:0 auto auto 0;width:100%}
+  @media(min-width:760px){
+    #first footer,#first h1,#first .back{display:none} #first.deep .back{display:block;left:16.5px;top:12.5px;width:19px;height:19px}
+    #first .you{top:10px;width:24px;height:24px} #first .bell{right:59.5px;top:12.5px;width:19px;height:19px} #first .plus{right:90px;top:7px;width:30px;height:30px;border-radius:50%;background:var(--lift)} #first .plus svg{width:17px;height:17px}
+    /* (whom one looks for is in the middle, or as far right of it as the five need) */
+    #first header{display:flex} #first header::after{content:'';flex:1 1 62px} #first header>nav,#first header>.pill{position:relative}
+    #first nav{flex:1 1 62px;min-width:max-content;box-sizing:border-box;padding:0 14px 0 48px;top:6px;gap:3px;height:32px} #first nav i{height:32px;padding:0 11px;align-items:center;border-radius:10px} #first nav .here{background:var(--lift);color:var(--ink);font-weight:700} #first nav .here svg{color:var(--own)}
+    #first nav b{display:none} #first nav svg{width:19px;height:19px}
+    #first .pill{top:7px;flex:0 1 min(30vw,400px);height:30px;border-radius:15px;background:var(--lift);display:flex;align-items:center;justify-content:center;gap:8px}
+    #first.person .under img{height:100%;object-fit:cover}
+    #first.person .ground{display:none}
+  }
+  @media(min-width:1320px){#first nav i{padding:0 12px 0 11px;gap:6px} #first nav b{display:grid}}
+  @media(max-width:759.9px){
+    /* on one of the five: its name, and the five at the foot. On whatever lies over one: only the way back */
+    #first header{box-shadow:none} #first header nav,#first .pill,#first .back,#first.at-swipe header{display:none}
+    #first h1{left:18px;top:6px;margin-bottom:0;margin-right:0;font:700 23px/32px room,roomth,system-ui;color:var(--ink);margin-left:0}
+    #first .you{top:7px;width:30px;height:30px} #first .bell{right:64.5px;top:10.5px;width:23px;height:23px} #first .plus{right:108.5px;top:10.5px} #first .plus svg{width:23px;height:23px}
+    #first.deep header>*,#first.deep footer{display:none} #first.deep .back{display:block;left:14px;top:16px;width:22px;height:22px}
+    #first.bead header{background:none;z-index:1} #first.bead .back{top:5px;width:19px;height:19px;padding:9.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 .75px var(--line)}
+    #first .under{bottom:var(--foot)} #first.deep .under{bottom:0}
+    #first footer{position:absolute;inset:auto 0 0;height:var(--foot);background:var(--paper);box-shadow:inset 0 .5px var(--line);color:var(--ink)}
+    #first footer nav i{flex:1;flex-direction:column;align-items:center;padding-top:6px;gap:1px;font-size:10px;line-height:14px} #first footer i>*{opacity:.72} #first footer .here>*{opacity:1} #first footer .here{color:var(--own);font-weight:700}
+    #first footer svg{width:25px;height:25px}
+    #first.person .ground{position:absolute;inset:0;height:100%;object-fit:cover;filter:blur(28px);scale:1.2} #first.person .card{position:relative}
+  }
+  /* somebody's own places while the engine is on its way, where nothing of theirs is kept here yet: what will stand there, as large as it will be (feed.rs, people.rs, chats.rs) */
+  #first .bones{display:none;animation:bone 1.1s .15s ease-in-out infinite alternate} #first .bones i{position:absolute;background:var(--lift)}
+  #first.at-feed:not(.deep) .bones{display:block;left:50%;right:auto;translate:-50%;width:min(720px,100% - 24px)}
+  #first.at-feed .bones i{left:0;border-radius:28px} #first.at-feed .bones i:nth-child(-n+2){top:12px;width:calc(50% - 5px);height:50px} #first.at-feed .bones i:nth-child(2){left:calc(50% + 5px)} #first.at-feed .bones i:nth-child(3){top:80px;width:100%;bottom:0;border-radius:6px 6px 0 0} #first.at-feed .bones i:nth-child(n+4){display:none}
+  #first.at-friends:not(.deep) .bones{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start;gap:12px;padding:54px 12px 0} #first.at-friends .bones i{position:static;aspect-ratio:1.42;margin-bottom:50px;border-radius:12px}
+  #first.at-chat:not(.deep) .bones{display:block} #first.at-chat .bones i{left:8px;right:8px;top:calc(12px + 67px*var(--n,0));height:62px;border-radius:14px} #first.at-chat .bones i:nth-child(n+8){display:none}
+  #first .bones i:nth-child(2){--n:1} #first .bones i:nth-child(3){--n:2} #first .bones i:nth-child(4){--n:3} #first .bones i:nth-child(5){--n:4} #first .bones i:nth-child(6){--n:5} #first .bones i:nth-child(7){--n:6} #first .bones i:nth-child(8){--n:7} #first .bones i:nth-child(9){--n:8} #first .bones i:nth-child(10){--n:9}
+  @media(min-width:760px){
+    #first.at-feed:not(.deep) .bones{width:min(720px,100% - 44px)} #first.at-feed .bones i:nth-child(-n+2){top:22px;width:230px;height:56px} #first.at-feed .bones i:nth-child(2){left:240px} #first.at-feed .bones i:nth-child(3){top:108px}
+    #first.at-friends:not(.deep) .bones{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:62px max(22px,50% - 840px) 0}
+    #first.at-chat:not(.deep) .bones{right:auto;width:270px;border-right:1px solid var(--line)} #first.at-chat .bones i{top:calc(65px + 67px*var(--n,0))}
+  }
+  @media(min-width:1100px){#first.at-friends:not(.deep) .bones{padding:62px max(32px,50% - 840px) 0} #first.at-chat:not(.deep) .bones{width:330px}}
+  @media(min-width:1180px){
+    #first.at-feed:not(.deep) .bones{width:1044px} #first.at-feed .bones i:nth-child(3){width:720px} #first.at-feed .bones i:nth-child(n+4){display:block;left:760px;top:calc(55px + 57px*(var(--n) - 3));width:40px;height:40px;border-radius:50%}
+    #first.at-feed .bones i::before,#first.at-feed .bones i::after{position:absolute;left:55px;top:6px;width:110px;height:11px;border-radius:6px;background:inherit} #first.at-feed .bones i::after{top:25px;width:72px} #first.at-feed .bones i:nth-child(n+4)::before,#first.at-feed .bones i:nth-child(n+4)::after{content:''}
+  }
+  /* nobody is signed in: the key, the field and the key beside it, where they will be (outside.rs) */
+  #first.front>header,#first.front>footer{display:none} #first .way{--at:calc(env(safe-area-inset-top) + 52px + (100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 120px - 360px)*.44 + 155px);position:absolute;inset:0 auto auto 50%;translate:-50%;width:min(400px,100% - 40px);animation:bone 1.1s .15s ease-in-out infinite alternate} #first .way i{position:absolute;top:var(--at);height:50px;width:100%;border-radius:25px;background:var(--lift)} #first .way i:nth-child(n+2){top:calc(var(--at) + 93px);width:calc(100% - 86px);border-radius:14px} #first .way i:nth-child(3){right:0;width:78px;border-radius:25px}
+  @media(min-width:760px){#first .way{--at:calc(52px + (100dvh - 120px - 375px)*.44 + 170px)}}
+  @keyframes bone{to{opacity:.45}}
+  @media(prefers-reduced-motion:reduce){#first .bones,#first .way{animation:none}}
+  /* is it a person: seen only when the answer takes a moment, which on most days it does not */
+  dialog{border:0;padding:0;border-radius:20px;overflow:hidden;width:min(360px,calc(100vw - 32px));height:min(420px,calc(100dvh - 32px));background:Canvas;color-scheme:light dark;opacity:0;animation:come .15s .35s forwards}
+  dialog::backdrop{background:#0009;opacity:0;animation:come .15s .35s forwards}
+  dialog[data-unseen],dialog[data-unseen]::backdrop{animation:none}
+  dialog iframe{border:0;width:100%;height:100%;display:block}
+  dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:Canvas;color:CanvasText;font:400 26px/44px system-ui;padding:0;cursor:pointer}
+  #note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);translate:-50% 0;max-width:calc(100vw - 72px);box-sizing:border-box;padding:10px 20px;border-radius:22px;background:#f4f4f4;color:#121212;font:700 14px/1.4 room,roomth,sans-serif;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:0;border:0;inset-block-start:auto}
+  #note button{display:block;margin:10px auto 2px;height:44px;padding:0 22px;border:0;border-radius:22px;background:#121212;color:#fff;font:700 14px/44px room,roomth,sans-serif;pointer-events:auto}
+  @keyframes come{to{opacity:1}}
+</style>
+<button id="listen" type="button">อ่านหน้านี้ออกเสียง</button>
+<canvas tabindex="-1" aria-hidden="true"></canvas>
+<div id="pics"></div><div id="show"></div>
+<div id="first" class="%kind% at-%tab%" aria-hidden="true">
+<!--front--><div class="way"><i></i><i></i><i></i></div><!--/front--><!--bare--><div class="under bones"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><!--/bare--><!--person--><div class="under"><img class="ground" src="/og/@%name%.jpg" alt=""><img class="card" fetchpriority="high" src="/og/@%name%.jpg" alt=""></div><!--/person-->
+<header><svg class="back" viewBox="0 0 24 24">{{icon:LEFT}}</svg><nav>{{tabs}}</nav><h1>%title%</h1><div class="pill"><svg width="14" height="14" viewBox="0 0 24 24">{{icon:SEARCH}}</svg><span>{{say:หาใคร}}</span></div><svg class="bell" viewBox="0 0 24 24">{{icon:BELL_LINE}}</svg><div class="plus"><svg viewBox="0 0 24 24">{{icon:ADD}}</svg></div><div class="you"></div></header>
+<footer><nav>{{tabs}}</nav></footer>
+</div>
+<link rel="modulepreload" href="{{app.js}}"><link rel="preload" as="fetch" crossorigin href="{{shaders.json}}"><link rel="preload" as="fetch" crossorigin href="{{fonts/thai-700.ttf}}"><link rel="preload" as="fetch" crossorigin href="{{fonts/thai-400.ttf}}"><link rel="preload" as="fetch" crossorigin href="{{fonts/inter-400.ttf}}"><link rel="preload" as="fetch" crossorigin href="{{fonts/inter-700.ttf}}">
+<link rel="preload" as="fetch" crossorigin href="{{house.json}}"><link rel="preload" as="fetch" crossorigin type="application/wasm" href="{{pkg/warren_web_bg.wasm}}"><link rel="preload" as="fetch" crossorigin href="{{words/thaidict.bin}}">
+<main tabindex="-1">
+<input class="t" type="text" hidden autocomplete="off" enterkeyhint="send" aria-label="พิมพ์">
+<textarea class="t" hidden autocomplete="off" aria-label="พิมพ์"></textarea>
+<input class="t" type="password" hidden autocomplete="current-password" enterkeyhint="go" aria-label="รหัสผ่าน">
+</main>
+<div id="log" role="log" aria-live="polite"></div>
+<input type="file" accept="image/*" multiple hidden><input type="file" id="tune" accept="audio/*,.mp3,.m4a,.wav" hidden>
+<dialog aria-label="ดูว่าเป็นคนจริงๆ"><form method="dialog"><button aria-label="ปิด">×</button></form></dialog>
+<output id="note" hidden></output>
+<script type="module" src="shell.js"></script>
+</html>

@@ -1,0 +1,23 @@
+[package]
+name = "warren-core"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license = "GPL-3.0-only"
+
+[features]
+# a page that shows every piece of everybody's style at once (examples/suits.rs of warren-host)
+sheet = []
+# two years that nobody ships and that bring the least a year can (src/app/suit/trial.rs): the tests have them always, `shots` with this
+trial = ["warren-page/trial"]
+
+[dependencies]
+warren-page = { path = "../page" }
+serde_json = "1.0"
+serde = { version = "1.0.230", features = ["derive"] }
+swash = "0.2.11"
+warren-draw = { path = "../draw" }
+
+[dev-dependencies]
+warren-page = { path = "../page", features = ["trial"] }

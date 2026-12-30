@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Warren uses the camera when you take a photo, and when you turn it on so that whoever you are talking with sees you.";
+"NSPhotoLibraryAddUsageDescription" = "Warren puts the photos you choose to save in your library.";
+"NSMicrophoneUsageDescription" = "Whoever you are talking with hears you while you talk. The mic is off whenever you turn it off or leave.";

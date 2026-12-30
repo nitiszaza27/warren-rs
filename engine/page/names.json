@@ -1,0 +1,597 @@
+{
+  "years": {
+    "1998": {
+      "name": "1998 homepage", "look": "A handmade home page on a night sky: blackletter headline, burning bar, gargoyles, candles, a poem, a guestbook, a web ring. Times New Roman, purple and pink on black. Written like a diary by somebody who made it in Notepad.",
+      "ink": ["#ffffff", "#ff63d8", "#c79bff", "#ffe14d", "#ff5050", "#66ff66"],
+      "parts": {
+        "headline": "the name of the page, in huge blackletter", "moon": "the turning moon behind the headline", "gargoyles": "the two stone gargoyles at the ends of the headline", "fire": "the burning bar under the headline", "sign": "the words that walk across the page",
+        "menu": "the list of links with roses", "buttons": "six little 88 by 31 buttons", "counter": "how many souls were here", "photo": "the owner's portrait, beside the hello", "about": "the hello, and two paragraphs about the owner", "poem": "a poem between two candles",
+        "guestbook": "what visitors wrote", "pet": "a photo of the pet, with a line under it", "friends": "the web ring: the way to friends' pages", "song": "the small window that plays the song"
+      },
+      "plain": {
+        "title": "{name}'s Homepage",
+        "sign": "~*~ Welcome weary traveler... this page is still UNDER CONSTRUCTION... please sign my guestbook before the sun comes up ~*~",
+        "link1": "Who am I?",
+        "link2": "Meet the Cat!",
+        "about": {"now": "You have found {name}'s page. It is not finished yet and there are still cobwebs in the corners.", "th": "เขียนเรื่องของคุณตรงนี้ กี่บรรทัดก็ได้", "en": "Write about yourself here, as much as you like"},
+        "more": {"now": "Come back when the moon is full, there will be more to read. Until then the guestbook is open all night. :-)", "th": "ตรงนี้เล่าอะไรก็ได้ ฝันเมื่อคืน เพลงที่ฟังซ้ำ", "en": "Anything you want to tell: last night's dream, a song on repeat"},
+        "pet": "the cat came with the castle"
+      },
+      "words": {
+        "title": "the headline of the page: a name, or what the place is called", "sign": "one line that walks across the page, news or a welcome", "link1": "first link in the menu, a short question about the owner", "link2": "a link in the menu, about the pet or the friends", "hello": "the greeting, in big pink italics", "about": "who the owner is, first paragraph", "more": "second paragraph, what can be found here", "poemname": "the name of the poem", "poem": "a poem of about four short lines", "pet": "the line under the pet's photo"
+      },
+      "photos": { "me": "the owner's portrait", "pet": "the pet, or anything dear" }
+    },
+    "2001": {
+      "name": "2001 Y2K", "look": "A silver and ice blue interface from the turn of the century: a huge wide headline, small panels with numbers, a cut-out of the owner standing in front of bubbles with labels pointing at them. Tiny capitals, short facts, lower case.",
+      "ink": ["#16324a", "#ff5a00", "#c6f000", "#0a9ad8", "#ffffff", "#7b8794"],
+      "parts": {
+        "headline": "the name, in very wide letters", "welcome": "two lines of small print under the headline", "about": "panel 01: facts about the owner and a paragraph", "song": "panel 02: what is playing", "poll": "panel 03: a question with votes",
+        "photo": "the owner, cut out and standing as tall as the page", "labels": "small labels pointing at the owner; they are about the first photo and leave when another is hung", "friends": "the row of friends to switch to", "guestbook": "the orange box: leave a message after the beep", "barcode": "a barcode"
+      },
+      "plain": {
+        "title": "{name}",
+        "name": "{name}",
+        "age": {"now": "n/a", "th": "อายุ", "en": "your age"},
+        "city": {"now": "n/a", "th": "อยู่ที่ไหน", "en": "where you live"},
+        "pager": {"now": "leave a beep", "th": "ทักคุณทางไหน", "en": "how to reach you"},
+        "wants": {"now": "n/a", "th": "อยากได้อะไรตอนนี้", "en": "what you want right now"},
+        "about": {"now": "this box is still empty. leave a message after the beep.", "th": "เขียนเรื่องของคุณตรงนี้", "en": "Write about yourself here"}
+      },
+      "words": {
+        "title": "the headline: one short word or name", "hello": "one line of small capitals under it", "name": "fact: name", "age": "fact: age", "city": "fact: where", "pager": "fact: how to reach them", "wants": "fact: what they want", "about": "a short paragraph about the owner", "song": "the name of the song", "poll": "the question of the poll", "p1": "poll: first answer, one or two words", "p2": "poll: second answer", "p3": "poll: third answer"
+      },
+      "photos": { "me": "the owner standing; a picture with its background cut away looks best, any photo works" }
+    },
+    "2004": {
+      "name": "2004 goth", "look": "The online journal of somebody who goes out at night: black, with wine-red velvet curtains and black lace at the sides. A header pasted together from one photo, copied until it is nothing but black and white, with the name over it in silver script; a strip of film; entries on a typewriter with [ mood | ] and [ music | ] and ( comments ). Lower case, dry, never cute.",
+      "ink": ["#c9ccd2", "#d2263f", "#7c1a2b", "#7d8087", "#e4e6ea", "#060405"],
+      "parts": {
+        "photo": "the owner's photo, photocopied, torn at the edges", "cuts": "the same photo again, cut to an eye and a mouth in thin silver frames", "headline": "the name of the journal, silver script across the photo", "quote": "one line on the typewriter under the headline", "menu": "the menu",
+        "film": "a strip of black and white film with six frames; not there until a photo hangs in it", "sticky": "what stays over all entries, larger than they are", "mood": "[ mood | ]", "song": "[ music | ], the player", "entry1": "the newest thing they posted, by itself", "entry2": "the one before that", "entry3": "and the one before that",
+        "guestbook": "comments, each further in than the last", "about": "userinfo: a paragraph", "facts": "the facts: name, where, work, likes, hates", "friends": "the regulars: eight friends with the number of their cloakroom ticket", "haunt": "the result of a quiz, with a photo", "credit": "small print"
+      },
+      "plain": {
+        "title": "{name}", "quote": { "now": "", "th": "หนึ่งบรรทัดใต้ชื่อ", "en": "one line under the name" }, "post": { "now": "", "th": "ประโยคที่อยู่บนสุดของไดอารี่เสมอ", "en": "a line that always stays at the top" },
+        "mood": { "now": "", "th": "ตอนนี้เป็นไง", "en": "how it is going" }, "about": { "now": "{name}.", "th": "เขียนเรื่องของคุณตรงนี้", "en": "Write about yourself here" },
+        "name": { "now": "", "th": "คนเรียกคุณว่าอะไร", "en": "what people call you" }, "city": { "now": "", "th": "อยู่ที่ไหน", "en": "where you live" }, "job": { "now": "", "th": "ทำอะไรอยู่", "en": "what you do" }, "likes": { "now": "", "th": "ชอบอะไร", "en": "what you like" }, "hates": { "now": "", "th": "ไม่ชอบอะไร", "en": "what you cannot stand" },
+        "haunt": { "now": "", "th": "ถ้าเป็นของในบ้านผีสิง คุณคืออะไร", "en": "what you would be in a haunted house" }
+      },
+      "plainphotos": { "thing": "lamp.jpg" },
+      "words": {
+        "title": "the name of the journal: two to four short words, lower case", "quote": "one dry line under it, about fifty letters", "post": "what always stands over the entries, one or two sentences", "mood": "one to four words", "about": "a paragraph about the owner", "name": "fact: what they are called", "city": "fact: where", "job": "fact: work or school", "likes": "fact: what they like", "hates": "fact: what they cannot stand",
+        "song": "the name of the song", "haunt": "what they would be in a haunted house, a few words"
+      },
+      "photos": { "me": "the owner's face; it is made black and white, and cut to pieces beside itself", "one": "film: first frame, any photo, it is made black and white", "two": "film: second frame", "three": "film: third frame", "four": "film: fourth frame", "five": "film: fifth frame", "six": "film: sixth frame", "thing": "the photo of the quiz result, a thing or a place" }
+    },
+    "2007": {
+      "name": "2007 scene", "look": "A scene kid's profile: black with hot pink zebra, glitter letters over the photo, blinking badges, Top 8, comments. Verdana, xX names Xx, <3 and lots of !!",
+      "ink": ["#ffffff", "#ff4fb4", "#ff1493", "#5ce1ff", "#5cff5c", "#fff000"],
+      "parts": {
+        "headline": "the name over the portrait", "photo": "the owner's portrait", "details": "the quote and who they are, beside the portrait", "mood": "the mood, and links to pictures and videos", "contact": "the box with ways to get in touch", "interests": "the table of interests", "facts": "the table of details", "blog": "the latest blog entries", "credit": "who made the layout",
+        "song": "the player at the top", "picture": "the big photo under About me", "glitter": "glitter letters written over the big photo", "about": "three short paragraphs beside the big photo", "badges": "six blinking badges", "friends": "the Top 8", "guestbook": "friends' comments"
+      },
+      "plain": {
+        "title": "xX {name} Xx",
+        "quote": {"now": "\"hi!! welcome 2 my page\"", "th": "ประโยคโปรดของคุณ", "en": "your favourite line"},
+        "who": {"now": "", "th": "อายุ\nอยู่ที่ไหน\nสายไหน", "en": "your age\nwhere you live\nwhat you are into"},
+        "mood": {"now": ":)", "th": "ตอนนี้รู้สึกยังไง", "en": "how you feel now"},
+        "general": {"now": "...", "th": "ชอบอะไร", "en": "what you like"},
+        "music": {"now": "...", "th": "ฟังวงไหนอยู่", "en": "who you listen to"},
+        "movies": {"now": "...", "th": "หนังที่ดูซ้ำได้", "en": "films you watch again"},
+        "heroes": {"now": "...", "th": "ใครคือฮีโร่ของคุณ", "en": "your heroes"},
+        "status": {"now": "...", "th": "โสดมั้ย", "en": "single?"},
+        "herefor": {"now": "...", "th": "มาหาอะไรที่นี่", "en": "what you are here for"},
+        "zodiac": {"now": "...", "th": "ราศีอะไร", "en": "your sign"},
+        "job": {"now": "...", "th": "ทำอะไรอยู่", "en": "what you do"},
+        "b1": {"now": "1st entry coming soon!!", "th": "เรื่องแรกของบล็อก", "en": "your first blog entry"},
+        "b2": {"now": "", "th": "เรื่องที่สอง", "en": "the second"},
+        "b3": {"now": "", "th": "เรื่องที่สาม", "en": "the third"},
+        "about": {"now": "hey im {name}!!", "th": "เขียนเรื่องของคุณตรงนี้", "en": "Write about yourself here"},
+        "about2": {"now": "", "th": "เล่าต่ออีกหน่อยก็ได้", "en": "Tell a little more"},
+        "about3": "leave me a comment!! <333",
+        "badge1": "rawr xD", "badge2": "save the bats", "badge3": "comment me or die",
+        "badge4": {"now": "", "th": "ป้ายของคุณ", "en": "a badge of yours"},
+        "badge5": {"now": "", "th": "อีกป้าย", "en": "one more"},
+        "badge6": {"now": "", "th": "ป้ายสุดท้าย", "en": "the last one"}
+      },
+      "plainphotos": {"big": "t_sky.jpg"},
+      "words": {
+        "title": "the name at the top, with decorations if they like", "quote": "a favourite line, in quotes", "who": "up to four short lines: who, age, city, country", "mood": "one or two words", "general": "interests", "music": "bands", "movies": "films", "heroes": "heroes", "status": "single, taken, complicated", "herefor": "what they are here for", "zodiac": "star sign", "job": "work or school", "b1": "title of the newest blog entry", "b2": "title of the one before", "b3": "title of the one before that", "song": "the name of the song", "glitter": "glitter letters over the big photo, two words at most", "about": "first paragraph, short", "about2": "second paragraph, about the big photo", "about3": "one line in pink, to whoever comes by", "badge1": "a blinking badge, two to four short words, lower case", "badge2": "the second badge", "badge3": "the third badge", "badge4": "the fourth badge; not there until it is written", "badge5": "the fifth badge; not there until it is written", "badge6": "the sixth badge; not there until it is written", "n-max": "the name over the fifth friend; real friends take its place", "n-mew": "the name over the sixth friend; real friends take its place", "n-dylan": "the name over the seventh friend; real friends take its place", "c1": "newest comment, somebody else's words; real ones take its place", "c2": "second comment; real ones take its place", "c3": "third comment; real ones take its place", "c4": "fourth comment; real ones take its place"
+      },
+      "photos": { "me": "the owner's portrait", "big": "the big photo: friends, a night out, a place", "f-max": "the fifth friend; real friends take its place", "f-mew": "the sixth friend; real friends take its place", "f-dylan": "the seventh friend; real friends take its place" }
+    },
+    "2008": {
+      "name": "2008 aero", "look": "A page out of the years when computers were made of glass: a blue sky, a green hill, clear water and what grows at the bottom of it, and in front of that windows of frosted glass with white paper in them. Buttons in two shiny halves, soap bubbles, drops, an analogue clock, a yellow note. Friendly round letters, whole sentences, hopeful; photos of water, plants, sky, light through things.",
+      "ink": ["#0a5f9e", "#0a7fc4", "#2f9a1e", "#ff8a1c", "#ffffff", "#0d2b40"],
+      "parts": {
+        "menu": "the glass bar at the top", "photo": "the display picture in its glass frame, with a green light round it while they are here", "headline": "the name of the page", "quote": "the personal message under the name", "status": "whether they are here", "contact": "the buttons to write to them", "clock": "a clock with hands that shows the time", "calendar": "the orange leaf of a calendar with today's date",
+        "picture": "the large window with a photo in it, with the player under it", "song": "the player: a round blue button on black glass", "about": "the window about them: two paragraphs and a few facts", "photo2": "a second window with a photo", "note": "a yellow note in handwriting", "guestbook": "the window with the guestbook", "friends": "friends, each in a bubble in the water", "credit": "the button at the bottom of the lake"
+      },
+      "plain": {
+        "title": "{name}'s space",
+        "quote": {"now": "", "th": "ข้อความสั้นๆ ใต้ชื่อ", "en": "a line under your name"},
+        "cap1": {"now": "", "th": "รูปนี้คืออะไร", "en": "what this photo is"},
+        "about": {"now": "{name}", "th": "เล่าเรื่องของคุณตรงนี้", "en": "Write about yourself here"},
+        "about2": {"now": "", "th": "เล่าต่ออีกหน่อยก็ได้", "en": "Tell a little more"},
+        "city": {"now": "", "th": "อยู่แถวไหน", "en": "where you live"},
+        "job": {"now": "", "th": "ทำอะไรอยู่", "en": "what you do"},
+        "gear": {"now": "", "th": "ใช้เครื่องอะไร", "en": "the computer you use"},
+        "wants": {"now": "", "th": "อยากได้อะไร", "en": "what you wish for"},
+        "cap2": {"now": "", "th": "รูปนี้ล่ะ", "en": "and what this one is"},
+        "note": {"now": "", "th": "เตือนตัวเองว่าอะไร", "en": "something not to forget"}
+      },
+      "plainphotos": {"big": "a_leaf.jpg"},
+      "words": {
+        "title": "the name of the page, like somebody's space", "quote": "a personal message: one sentence, two short lines at most", "cap1": "a few words in the title bar of the large photo", "about": "two or three sentences about them", "about2": "one or two sentences more, to whoever visits", "city": "where they live", "job": "what they do", "gear": "the computer they use, and how it is doing", "wants": "one thing they wish for", "cap2": "a few words in the title bar of the second photo", "note": "two or three short lines in handwriting, things not to forget", "song": "the name of the song"
+      },
+      "photos": { "me": "the owner's face, square", "big": "the large photo, wider than tall: water, plants, sky, a view, something seen up close", "small": "a second photo, wider than tall" }
+    },
+    "2009": {
+      "name": "2009 gyaru", "look": "A Shibuya girl's phone blog: leopard, lace, satin, roses and stones, handwriting in pens of every colour, photo booth pictures. As much of everything as fits, hearts and stars in every line.",
+      "ink": ["#ff1f8f", "#a13be0", "#0a9ad8", "#ff6a00", "#ffb400", "#a3145e"],
+      "parts": {
+        "photo": "the owner cut out, at the top left", "headline": "the name of the blog, handwritten in pink", "subtitle": "handwriting: 'deco diary'", "hello": "handwriting: welcome", "spirit": "handwriting: 'gal spirit'", "forever": "handwriting: 'friends forever'", "twin": "a second cut-out at the top right", "roses": "a bunch of roses", "rose": "one rose", "bow": "a satin bow on the corner of the page",
+        "profile": "the table of facts", "calendar": "the calendar", "counter": "how many princesses were here", "about": "today's diary entry", "picture": "the photo in the diary", "nails": "the smaller photo in the diary", "now": "what happened today, hour by hour", "friends": "the photo booth album of friends", "guestbook": "the message board"
+      },
+      "plain": {
+        "title": "{name}♡",
+        "name": "{name}",
+        "age": {"now": "ひみつ♡", "th": "อายุ", "en": "your age"},
+        "city": {"now": "ネットの中", "th": "อยู่ที่ไหน", "en": "where you live"},
+        "job": {"now": "ひみつ♪", "th": "เรียนหรือทำงานอะไร", "en": "school or work"},
+        "style": {"now": "研究中☆", "th": "แต่งตัวสายไหน", "en": "your style"},
+        "likes": {"now": "考え中… ♡", "th": "ชอบอะไร", "en": "what you like"},
+        "hates": {"now": "考え中…", "th": "ไม่ชอบอะไร", "en": "what you do not"},
+        "lash": {"now": "気分しだい", "th": "ขนตาเบอร์อะไร", "en": "your lashes"},
+        "word": {"now": "よろしくね♡", "th": "คำทักทายสั้นๆ", "en": "a short hello"},
+        "diary": "はじめまして ♡ {name} のページ!!",
+        "cap1": "♡♡♡",
+        "about": {"now": "ようこそ☆ {name} です\nよろしくね (≧▽≦)", "th": "วันนี้เป็นไงบ้าง เขียนไดอารี่ตรงนี้", "en": "How was today? Your diary goes here"},
+        "cap2": "♪♪",
+        "about2": {"now": "", "th": "เล่ารูปนี้หน่อย", "en": "Say something about this photo"},
+        "r1": {"now": "ただいま準備中☆", "th": "ตอนนี้ทำอะไรอยู่", "en": "what you are doing now"},
+        "r2": {"now": "また来てね☆", "th": "แล้วอะไรอีก", "en": "and what else"},
+        "r3": "よろしくね♡"
+      },
+      "words": {
+        "title": "the name of the blog, a few letters", "name": "fact: name", "age": "fact: age", "city": "fact: where", "job": "fact: work", "style": "fact: their style", "likes": "fact: likes", "hates": "fact: dislikes", "lash": "fact: lashes", "word": "fact: one last word", "about": "today's diary entry, several lines", "about2": "a few lines beside the smaller photo", "diary": "the title of the diary entry, with its date", "cap1": "two or three words written on the big photo with a pen", "cap2": "two or three words written on the small photo with a pen", "r1": "what is happening now: the latest line", "r2": "the line before it", "r3": "the oldest of the three lines"
+      },
+      "photos": { "me": "the owner, cut out; a picture with its background cut away looks best, any photo works", "big": "the photo in the diary, taller than wide", "small": "a smaller photo in the diary, wider than tall", "twin": "a second cut-out at the top right: a friend, a pet, whoever belongs beside the owner; nothing is there until one is hung" }
+    },
+    "2011": {
+      "name": "2011 metro", "look": "A phone and a music player that had stopped pretending to be things: black, one flat colour, huge thin lower case letters that run off the edge, square tiles in a grid with one white sign on each, a photograph from side to side. No shine, no shadow, no round corners. Few words, all lower case; what is left out is the point.",
+      "ink": ["#ffffff", "#ff2fa0", "#e3007f", "#ff8a1c", "#9b9b9b"],
+      "parts": {
+        "menu": "the line of places at the top", "headline": "the title, so large that it runs off the right edge; it goes by as the page is scrolled", "quote": "a line under the title, thin and large", "photo": "the tile with the owner's portrait; it turns to their name and back", "contact": "the first two tiles: message and add, or write and share", "calendar": "the grey tile with today's date", "pass": "the tile to share this page with", "mail": "the tile that counts new messages, in the owner's own view", "photo2": "the wide tile with a photo that moves slowly inside it", "people": "the tile with the faces of six of their friends, that leads to all of them", "book": "the guestbook's tile, with how many signed", "picture": "the large photo: behind the title on a desk, from side to side on a phone",
+        "about": "who they are, two paragraphs", "details": "where, what, on which player", "played": "what they have on repeat, large and thin, one under the other", "caption": "what the large photo is", "friends": "eight people, square", "guestbook": "the guestbook", "credit": "the round arrow at the end"
+      },
+      "plain": {
+        "title": "{name}",
+        "quote": {"now": "", "th": "ประโยคเดียวใต้ชื่อ", "en": "one line under your name"},
+        "about": {"now": "{name}", "th": "เล่าเรื่องของคุณตรงนี้", "en": "write about yourself here"},
+        "about2": {"now": "", "th": "เล่าต่ออีกหน่อยก็ได้", "en": "a little more"},
+        "city": {"now": "", "th": "อยู่แถวไหน", "en": "where you live"},
+        "job": {"now": "", "th": "ทำอะไรอยู่", "en": "what you do"},
+        "gear": {"now": "", "th": "ฟังด้วยเครื่องอะไร", "en": "what you listen on"},
+        "played": {"now": "", "th": "ช่วงนี้เปิดอะไรวนอยู่ บรรทัดละเพลง", "en": "what you play over and over, one to a line"},
+        "cap1": {"now": "", "th": "รูปใหญ่คืออะไร", "en": "what the large photo is"},
+        "cap2": {"now": "", "th": "รูปนี้ล่ะ", "en": "and what this one is"}
+      },
+      "words": { "title": "a name, or two or three lower case words; long ones run off the edge and that is meant", "quote": "one short sentence", "about": "one or two sentences about them", "about2": "one or two sentences more", "city": "where they live, a few words", "job": "what they do, a few words", "gear": "what they listen to music on", "played": "three to five songs or records, one to a line", "cap1": "a few words about the large photo", "cap2": "a few words about the photo on the wide tile", "song": "the name of the song" },
+      "photos": { "me": "the owner's portrait, square", "big": "the large photo, wider than tall: a street, a stage, a night, somebody from behind; it lies behind white letters, so nothing important at the top", "small": "a second photo, wider than tall" }
+    },
+    "2014": {
+      "name": "2014 grunge", "look": "A quiet blog at 3am: pale grey, a round portrait and small print at the left, three columns of photos and short posts with thousands of notes. Lower case, few words, black and white or washed-out photos.",
+      "ink": ["#222222", "#999999", "#ffffff", "#5b7c8d", "#8e4a4a", "#c9b8a8"],
+      "parts": {
+        "photo": "the round portrait", "headline": "the name of the blog, thin letters", "about": "the description", "menu": "the menu", "song": "the player", "friends": "the people they follow", "credit": "small print",
+        "boots": "post: photo, first column at the top", "joke": "post: a joke in a few lines", "teal": "post: photo", "rain": "post: moving picture of rain", "awake": "post: one line", "cat": "post: the cat", "light": "post: photo, second column at the top", "guestbook": "post: an anonymous question and its answer", "closet": "post: tall photo", "pines": "post: photo of pines", "sky": "post: photo, third column at the top", "quote": "post: a quote in big italics", "car": "post: photo", "tapes": "post: photo of tapes", "girls": "post: photo of three friends", "wondering": "post: one line"
+      },
+      "plain": {
+        "title": "{name}",
+        "about": {"now": "{name}.", "th": "เขียนถึงตัวเองสั้นๆ", "en": "a few words about you"},
+        "post2": "anyone else awake",
+        "post3": "look around. no rush."
+      },
+      "words": {
+        "title": "the name of the blog", "about": "the description, three short lines", "song": "the name of the song", "post": "a short text post", "quote": "a quote, one sentence", "post2": "a short text post", "post3": "another short text post"
+      },
+      "photos": { "me": "the round portrait", "one": "the photo at the top of the first column", "two": "the photo at the top of the second column", "three": "the photo at the top of the third column", "teal": "a photo of a mood", "rain": "a wide photo, a street or weather", "cat": "a photo of the pet", "closet": "a tall photo: clothes, a shop, a room", "pines": "a photo of a landscape", "car": "a photo of a night out", "tapes": "a photo of things they own", "girls": "a photo of friends" }
+    },
+    "2016": {
+      "name": "2016 bedroom producer",
+      "look": "The page of one track on the sound site everybody used that summer: the cover's own colours blurred across the top, the name on a black label no wider than itself, a round orange button, the wave of the song from side to side, and under it everything white, small and flat. Covers made at night: two inks, letters set wide, a joke that is not quite one. Lower case, sleepy, funny about being sad.",
+      "ink": [
+        "#ff5500",
+        "#111111",
+        "#ffffff",
+        "#333333",
+        "#999999",
+        "#0a8fd6"
+      ],
+      "parts": {
+        "headline": "the name of the track, white on a black label as wide as it is",
+        "photo": "the cover, square: the owner's photo",
+        "wave": "the wave of a song, white, across the top",
+        "song": "the player: the orange button, the name of the song; the wave turns orange as far as it has played",
+        "menu": "the buttons under the wave",
+        "facts": "the owner's face in a circle, follow, and name, from, sleeps",
+        "tag": "one grey tag",
+        "about": "what is written under the track",
+        "lyrics": "the words of it, a few lines",
+        "gear": "what it was made with",
+        "covers": "more tracks: four square covers; not there until a photo hangs there",
+        "friends": "who liked it: eight friends",
+        "guestbook": "comments",
+        "credit": "small print"
+      },
+      "plain": {
+        "title": "{name}",
+        "tag": {
+          "now": "",
+          "th": "แนวไหน",
+          "en": "what kind it is"
+        },
+        "about": {
+          "now": "{name}.",
+          "th": "เขียนเรื่องของคุณตรงนี้",
+          "en": "Write about yourself here"
+        },
+        "lyrics": {
+          "now": "",
+          "th": "เนื้อเพลง หรืออะไรก็ได้สองสามบรรทัด",
+          "en": "lyrics, or any two or three lines"
+        },
+        "gear": {
+          "now": "",
+          "th": "ทำด้วยอะไรบ้าง",
+          "en": "what you make things with"
+        },
+        "name": {
+          "now": "",
+          "th": "คนเรียกคุณว่าอะไร",
+          "en": "what people call you"
+        },
+        "city": {
+          "now": "",
+          "th": "อยู่ที่ไหน",
+          "en": "where you live"
+        },
+        "sleep": {
+          "now": "",
+          "th": "นอนตอนไหน",
+          "en": "when you sleep"
+        },
+        "set1": {
+          "now": "",
+          "th": "ชื่อรูปแรก",
+          "en": "what the first one is called"
+        },
+        "set2": {
+          "now": "",
+          "th": "ชื่อรูปที่สอง",
+          "en": "what the second one is called"
+        },
+        "set3": {
+          "now": "",
+          "th": "ชื่อรูปที่สาม",
+          "en": "what the third one is called"
+        },
+        "set4": {
+          "now": "",
+          "th": "ชื่อรูปที่สี่",
+          "en": "what the fourth one is called"
+        }
+      },
+      "words": {
+        "title": "the name of a track: two to five words, may end in (demo 4)",
+        "tag": "one tag, begins with #",
+        "about": "what stands under a track: one to three sentences",
+        "lyrics": "three to five short lines of their own",
+        "gear": "what it was made with, one line",
+        "name": "fact: what they are called",
+        "city": "fact: from where",
+        "sleep": "fact: when they sleep",
+        "song": "the name of the song",
+        "set1": "the name of the first cover, a few words",
+        "set2": "of the second",
+        "set3": "of the third",
+        "set4": "of the fourth"
+      },
+      "photos": {
+        "me": "the cover and the face: the owner's photo, square",
+        "one": "a cover, square, any photo",
+        "two": "a second one",
+        "three": "a third",
+        "four": "a fourth"
+      }
+    },
+    "2020": {
+      "name": "2020 e-girl e-boy", "look": "A dark bedroom at 2am lit by an LED strip: the title a neon sign, a ring light holding a phone with the owner's video. Small dark cards, a tight grid of clips, the remote of the lights. Lower case, dry, soft and mean at once, for boys as much as for girls.",
+      "ink": ["#fff0fb", "#ff5fd2", "#8f7bff", "#5cd6ff", "#ffd166", "#0e0916"],
+      "parts": {
+        "headline": "the title, a neon sign on the wall", "photo": "the owner on the phone in the ring light", "video": "what lies over the video: hearts, comments, share, the name and the line", "about": "who they are, one or two short lines", "roles": "up to four small facts, each with a coloured dot", "song": "the sound that is on", "byf": "what to know before writing to them", "dni": "who should not write", "clips": "six upright clips side by side", "guestbook": "the comments", "friends": "mutuals", "remote": "the remote of the lights"
+      },
+      "plain": {
+        "title": "{name} \u2661",
+        "about": {"now": "{name}.", "th": "คุณเป็นใคร สั้นๆ พอ", "en": "who you are, keep it short"},
+        "r1": {"now": "", "th": "he / she / they", "en": "he / she / they"},
+        "r2": {"now": "", "th": "เล่นอะไรอยู่", "en": "what you main"},
+        "r3": {"now": "", "th": "ตื่นตอนไหน", "en": "when you are awake"},
+        "r4": {"now": "", "th": "เลี้ยงอะไรอยู่", "en": "your pets"},
+        "byf": {"now": "", "th": "มีอะไรที่ควรรู้ก่อนทัก", "en": "what to know before they write"},
+        "dni": {"now": "", "th": "ใครไม่ต้องทักมา", "en": "who should not bother"}
+      },
+      "words": {
+        "title": "the neon sign: a few words, two or three at most", "about": "one or two short lines about them", "r1": "a small fact: pronouns", "r2": "a small fact: the game or the role they play", "r3": "a small fact: when they are awake", "r4": "a small fact: pets, or anything", "song": "the name of the sound", "byf": "up to four short lines: what to know before writing", "dni": "one or two short lines: who should not write"
+      },
+      "photos": { "me": "the owner, upright, as in a phone's video", "one": "the first clip, upright", "two": "the second clip, upright", "three": "the third clip, upright", "four": "the fourth clip, upright", "five": "the fifth clip, upright", "six": "the sixth clip, upright" }
+    },
+    "2022": {
+      "name": "2022 magazine cover",
+      "look": "The cover of a magazine about one person: their photograph in black and white, whatever it was before, one flat colour, and their name in tall black letters from side to side. Under it a few facts between black lines, their friends in black and white, letters from readers. Few words, dry, sure of themselves. Everything is square and flat.",
+      "ink": [
+        "#111111",
+        "#ffffff",
+        "#f29bbd",
+        "#d6336c"
+      ],
+      "parts": {
+        "headline": "the name, as tall as there is room for",
+        "photo": "the photograph of the cover, black and white",
+        "about": "the line under the name: one or two sentences",
+        "song": "the player: a black bar",
+        "facts": "likes, dislikes, lives in, between black lines",
+        "spread": "a second photograph, wide; not there until one hangs there",
+        "friends": "with whom: eight friends in black and white",
+        "guestbook": "letters",
+        "menu": "share, pictures, this look",
+        "credit": "small print"
+      },
+      "plain": {
+        "title": "{name}",
+        "about": {
+          "now": "",
+          "th": "หนึ่งประโยคเกี่ยวกับคุณ",
+          "en": "one sentence about you"
+        },
+        "likes": {
+          "now": "",
+          "th": "ชอบอะไร",
+          "en": "what you like"
+        },
+        "hates": {
+          "now": "",
+          "th": "ไม่ชอบอะไร",
+          "en": "what you do not like"
+        },
+        "city": {
+          "now": "",
+          "th": "อยู่ที่ไหน",
+          "en": "where you live"
+        }
+      },
+      "words": {
+        "title": "the name on the cover: one word, or two short ones",
+        "about": "one or two sentences about them",
+        "likes": "fact: two or three things they like",
+        "hates": "fact: what they do not like",
+        "city": "fact: where they live",
+        "song": "the name of the song"
+      },
+      "photos": {
+        "me": "the owner, or anything they like: it turns black and white",
+        "one": "a second photograph, wide, black and white too"
+      }
+    },
+    "2023": {
+      "name": "2023 now playing",
+      "look": "The screen of a phone while a song plays: a large cover with round corners, one deep colour that gets darker further down, the name in bold white, a thin line that says how far the song is, one round white button. What they say stands below as large as the words of a song, their friends are next in the queue. Lower case, short lines.",
+      "ink": [
+        "#ffffff",
+        "#e5b9c4",
+        "#a8324f",
+        "#3a1420",
+        "#111111"
+      ],
+      "parts": {
+        "headline": "the name under the cover",
+        "photo": "the cover, square: the owner's photo",
+        "song": "the player: the name of the song, how far it is, the round button",
+        "about": "the words of the song: three or four short lines about them, large",
+        "queue": "on repeat: up to three lines",
+        "covers": "two more covers; not there until a photo hangs there",
+        "friends": "next in the queue: friends",
+        "guestbook": "comments",
+        "menu": "share, words, this look"
+      },
+      "plain": {
+        "title": "{name}",
+        "about": {
+          "now": "",
+          "th": "พิมพ์อะไรก็ได้ เหมือนเนื้อเพลงท่อนนึง",
+          "en": "anything, like a few lines of a song"
+        },
+        "next1": {
+          "now": "",
+          "th": "ฟังอะไรวนอยู่",
+          "en": "what you play again and again"
+        },
+        "next2": {
+          "now": "",
+          "th": "อีกเพลง",
+          "en": "one more"
+        },
+        "next3": {
+          "now": "",
+          "th": "แล้วก็อีกเพลง",
+          "en": "and another"
+        }
+      },
+      "words": {
+        "title": "their name, one line",
+        "about": "two to four short lines about them, like the words of a song they wrote themselves",
+        "next1": "something they listen to a lot, one line",
+        "next2": "a second one",
+        "next3": "a third",
+        "song": "the name of the song"
+      },
+      "photos": {
+        "me": "the cover: any photograph, square",
+        "one": "another cover, square",
+        "two": "another cover, square"
+      }
+    },
+    "2024": {
+      "name": "2024 hi, i'm",
+      "look": "One long sentence about somebody in large black letters on paper that is nearly white, begun for them: hi! i'm, from, really into, on repeat, ask me about. What they filled in is marked in pale blue as with a pen. A small round picture above it, and no other decoration. Plain, friendly, quick.",
+      "ink": [
+        "#161616",
+        "#6d6a63",
+        "#bcdcff",
+        "#ffffff"
+      ],
+      "parts": {
+        "headline": "hi! i'm, and the name",
+        "photo": "the small round picture above",
+        "city": "from, and where",
+        "into": "really into, and what",
+        "song": "on repeat, and the song with its button",
+        "ask": "ask me about, and what",
+        "about": "one or two sentences more, small",
+        "pictures": "two pictures; not there until one hangs there",
+        "friends": "my people",
+        "guestbook": "notes",
+        "menu": "share, pictures, this look"
+      },
+      "plain": {
+        "title": "{name}",
+        "city": {
+          "now": "",
+          "th": "อยู่แถวไหน",
+          "en": "where you live"
+        },
+        "into": {
+          "now": "",
+          "th": "ช่วงนี้ติดอะไร",
+          "en": "what you are into"
+        },
+        "ask": {
+          "now": "",
+          "th": "ชวนคุยเรื่องอะไรได้",
+          "en": "what to ask you about"
+        },
+        "about": {
+          "now": "",
+          "th": "เล่าเพิ่มอีกนิดก็ได้",
+          "en": "a little more, if you like"
+        }
+      },
+      "words": {
+        "title": "their name",
+        "city": "where they live, one to three words",
+        "into": "what they are into just now, one to four words",
+        "ask": "what they like to talk about, one to four words",
+        "about": "one or two sentences more",
+        "song": "the name of the song"
+      },
+      "photos": {
+        "me": "a small round picture: them, or anything",
+        "one": "an upright picture",
+        "two": "another one"
+      }
+    }
+  },
+  "stickers": [
+    { "id": "bow", "what": "a pink satin bow", "art": "bow.png", "w": 110, "years": ["2009"] },
+    { "id": "rose", "what": "a pink rose", "art": "rose.png", "w": 80, "years": ["2009"], "stamp": 2 },
+    { "id": "roses", "what": "a bunch of pink roses", "art": "roses.png", "w": 130, "years": ["2009"], "stamp": 4 },
+    { "id": "butterfly", "what": "a pink and black butterfly", "art": "fly1.png", "w": 90, "years": ["2009", "2007"], "stamp": 3 },
+    { "id": "red-rose", "what": "a red rose, few pixels", "art": "rose98.png", "w": 72, "years": ["1998", "2004"] },
+    { "id": "candle", "what": "a burning candle that moves", "art": "candle.png", "w": 62, "years": ["1998", "2004"], "stamp": 1, "moves": true },
+    { "id": "gargoyle", "what": "a stone gargoyle on a chain", "art": "gargoyle.png", "w": 110, "years": ["1998"], "stamp": 10 },
+    { "id": "moon", "what": "the full moon", "art": "moon.png", "w": 110, "years": ["1998", "2014"], "stamp": 12 },
+    { "id": "disc", "what": "a shining compact disc", "art": "cd.png", "w": 110, "years": ["2001"], "stamp": 9 },
+    { "id": "phone", "what": "a silver flip phone", "art": "flip.png", "w": 110, "years": ["2001"], "stamp": 5 },
+    { "id": "parfait", "what": "a tall strawberry parfait", "art": "parfait.png", "w": 110, "years": ["2009"], "stamp": 7 },
+    { "id": "rhinestone", "what": "a rhinestone", "art": "gem.png", "w": 30, "years": ["2009"] },
+    { "id": "black-lace", "what": "a strip of black lace", "art": "lacedown.png", "w": 240, "years": ["2004"] },
+    { "id": "lace", "what": "a strip of white lace", "art": "lace.png", "w": 260, "years": ["2009"] },
+    { "id": "rose-dot", "what": "a tiny pink rose, few pixels", "art": "rosebullet.png", "w": 24, "years": ["1998", "2009"] },
+    { "id": "fire", "what": "a strip of fire that moves", "art": "firebar.png", "w": 220, "years": ["1998"], "moves": true },
+    { "id": "boots", "what": "black boots kicked up in the air", "art": "boots.png", "w": 180, "years": ["2014", "2007"], "stamp": 6 },
+    { "id": "tapes", "what": "a stack of cassette tapes", "art": "tapes.png", "w": 130, "years": ["2014"], "stamp": 8 },
+    { "id": "padlock", "what": "a steel padlock in pink and blue light", "art": "v_lock.png", "w": 60, "years": ["2020"], "stamp": 11 },
+    { "id": "remote", "what": "the white remote of an LED strip, 24 coloured keys", "art": "v_remote.png", "w": 90, "years": ["2020"] },
+    { "id": "globe", "what": "a hill, sky and water inside a soap bubble", "art": "a_globe.png", "w": 130, "years": ["2008"] },
+    { "id": "reef", "what": "a green river bed inside a soap bubble", "art": "a_reef.png", "w": 130, "years": ["2008"] },
+    { "id": "bubble", "what": "a soap bubble, empty", "art": "a_bubble.png", "w": 90, "years": ["2008"] },
+    { "id": "drops", "what": "drops of water with a sky in each", "art": "a_drops.png", "w": 130, "years": ["2008"] },
+    { "id": "tile-say", "what": "a flat pink tile with a white speech sign that smiles", "art": "m_tile_say.png", "w": 90, "years": ["2011"] },
+    { "id": "tile-note", "what": "a flat pink tile with a white music note", "art": "m_tile_note.png", "w": 90, "years": ["2011"] },
+    { "id": "wave", "what": "the orange wave of a song", "art": "wave16o.png", "w": 240, "years": ["2016"] },
+    { "id": "chain", "what": "four links of a shining lilac chain", "art": "v_links.png", "w": 204, "years": ["2020"] }
+  ],
+  "faces": [
+    { "id": "unifraktur", "what": "blackletter", "year": "1998" },
+    { "id": "tinos-700i", "what": "bold italic Times", "year": "1998" },
+    { "id": "comic-700", "what": "round comic letters", "year": "1998" },
+    { "id": "michroma", "what": "wide space age letters", "year": "2001" },
+    { "id": "silkscreen", "what": "tiny pixel capitals", "year": "2001" },
+    { "id": "marker", "what": "fat marker", "year": "2007" },
+    { "id": "dejavu-700", "what": "bold Verdana", "year": "2007" },
+    { "id": "thai-400", "what": "the round, friendly letters computers spoke in, Thai too", "year": "2008" },
+    { "id": "thai-700", "what": "the same, bold", "year": "2008" },
+    { "id": "thai-200", "what": "very thin letters for large words, Thai too", "year": "2011" },
+    { "id": "hachi", "what": "a girl's round handwriting, Japanese too", "year": "2009" },
+    { "id": "yusei", "what": "felt pen handwriting, Japanese too", "year": "2009" },
+    { "id": "inter-300", "what": "thin quiet letters", "year": "2014" },
+    { "id": "gelasio-400i", "what": "italic of a printed book", "year": "2014" },
+    { "id": "itim", "what": "round Thai and Latin handwriting, as on a neon sign", "year": "2020" },
+    { "id": "anton", "what": "tall, narrow, black letters of a poster", "year": "2022" },
+    { "id": "inter-700", "what": "bold plain letters, Thai too", "year": "2023" },
+    { "id": "elite", "what": "an old typewriter", "year": "2004" },
+    { "id": "greatvibes", "what": "flowing script", "year": "2004" },
+    { "id": "mali", "what": "Thai handwriting", "year": "" },
+    { "id": "charm", "what": "Thai calligraphy", "year": "" },
+    { "id": "chonburi", "what": "Thai headline letters", "year": "" },
+    { "id": "kanit", "what": "fat modern letters, Thai too", "year": "" }
+  ],
+  "letters": [
+    { "id": "edge", "what": "with a white edge and a coloured line round it, like pens on photo booth pictures", "art": "" },
+    { "id": "glitter", "what": "cut from glittering crystals", "art": "crystal.jpg" },
+    { "id": "chrome", "what": "cut from chrome", "art": "chrome.jpg" },
+    { "id": "silver", "what": "cut from old silver", "art": "silver.jpg" },
+    { "id": "velvet", "what": "cut from a wine-red velvet curtain", "art": "velvet.jpg" },
+    { "id": "satin", "what": "cut from pink satin", "art": "satin.jpg" },
+    { "id": "leopard", "what": "cut from leopard fur", "art": "leopard.jpg" },
+    { "id": "zebra", "what": "cut from pink zebra", "art": "zebra2.png" }
+  ],
+  "frames": [
+    { "id": "", "what": "framed the way the year that is worn frames photos" },
+    { "id": "print", "what": "a paper print with a white border" },
+    { "id": "booth", "what": "thick white edge with a pink line, like a photo booth sticker" },
+    { "id": "round", "what": "a circle" },
+    { "id": "plain", "what": "no frame" }
+  ],
+  "grounds": {
+    "era/stars.png": "small white stars on black",
+    "era/lace98.png": "black lace",
+    "era/cells.jpg": "silver bubbles in blue water",
+    "era/zebra2.png": "pink zebra on black",
+    "era/leopard2.jpg": "pink leopard fur",
+    "era/crystal.jpg": "glittering crystals",
+    "era/velvet.jpg": "dark red velvet", "era/pool.jpg": "clear water in the sun, with light on its floor", "era/satin.jpg": "folds of pink satin", "era/v_led.jpg": "a strip of pink LED light along a dark wall",
+    "scene/tokyo-rain": "a film: a street in Tokyo at night in the rain",
+    "scene/candles": "a film: candles",
+    "scene/sunset-waves": "a film: waves at sunset",
+    "scene/pine-fog": "a film: fog between pines",
+    "scene/milky-way": "a film: the milky way over hills",
+    "scene/snow-city": "a film: a city in the snow",
+    "scene/rain-window": "a film: rain on a window",
+    "scene/campfire": "a film: a campfire",
+    "scene/fireplace": "a film: a fireplace",
+    "scene/autumn-leaves": "a film: falling autumn leaves"
+  }
+}
